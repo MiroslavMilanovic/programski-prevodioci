@@ -1,0 +1,4 @@
+INFO  18:09:50,333 - Compiling source file: C:\Users\Student\eclipse-workspace\MJCompiler\test\program.mj
+ERROR 18:09:51,251 - 
+Sintaksna greska na liniji 1
+ERROR 18:09:51,251 - Fatalna greska, parsiranje se ne moze nastaviti na liniji 1

@@ -74,12 +74,12 @@ import java_cup.runtime.Symbol;
 "["			{ return new_symbol(sym.LBRACKET, yytext()); }
 "]"			{ return new_symbol(sym.RBRACKET, yytext()); }
 ":"			{ return new_symbol(sym.COLON, yytext()); }
-"?"			{ return new_symbol(sym.QUESTION, yytext()); }
+"?"			{ return new_symbol(sym.QMARK, yytext()); }
 	
 "=="		{ return new_symbol(sym.EQUAL, yytext()); }
 "!="		{ return new_symbol(sym.NOTEQUAL, yytext()); }
-">"			{ return new_symbol(sym.GRATHER, yytext()); }
-">="		{ return new_symbol(sym.GRATHEREQUAL, yytext()); }
+">"			{ return new_symbol(sym.GREATER, yytext()); }
+">="		{ return new_symbol(sym.GREATEREQUAL, yytext()); }
 "<"			{ return new_symbol(sym.LESS, yytext()); }
 "<="		{ return new_symbol(sym.LESSEQUAL, yytext()); }
 "&&"		{ return new_symbol(sym.AND, yytext()); }
