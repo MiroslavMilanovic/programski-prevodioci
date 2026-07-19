@@ -7,29 +7,30 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 
-import java_cup.runtime.Symbol;
-
 import org.apache.log4j.Logger;
 import org.apache.log4j.xml.DOMConfigurator;
 
-import rs.ac.bg.etf.pp1.ast.*;
+import java_cup.runtime.Symbol;
+import rs.ac.bg.etf.pp1.ast.Program;
 import rs.ac.bg.etf.pp1.util.Log4JUtils;
-import rs.etf.pp1.symboltable.*;
+import rs.etf.pp1.symboltable.Tab;
 import rs.etf.pp1.symboltable.concepts.Obj;
 import rs.etf.pp1.symboltable.concepts.Struct;
 
 public class Compiler {
-
+	
 	static {
 		DOMConfigurator.configure(Log4JUtils.instance().findLoggerConfigFile());
 		Log4JUtils.instance().prepareLogFile(Logger.getRootLogger());
 	}
 	
+
 	public static void main(String[] args) throws Exception {
 		
 		Logger log = Logger.getLogger(Compiler.class);
 		
 		Reader br = null;
+		
 		try {
 			File sourceCode = new File("test/program.mj");
 			log.info("Compiling source file: " + sourceCode.getAbsolutePath());
@@ -39,26 +40,38 @@ public class Compiler {
 			
 			/* Formiranje AST */
 			MJParser p = new MJParser(lexer);
-	        Symbol s = p.parse();
-	        
-	        Program prog = (Program)(s.value);
-	        
+			Symbol s  = p.parse();
+			
+			Program prog = (Program)(s.value);
+			
 			/* Ispis AST */
 			log.info(prog.toString(""));
-			log.info("=====================================================================");
+			log.info("=====================================================");
 			
-			if(!p.errorDetected){
+			/* Inicijalizacija tabele simbola*/
+			Tab.init();
+			Struct boolType = new Struct(Struct.Bool);
+			Obj boolObj = Tab.insert(Obj.Type, "bool", boolType);
+			boolObj.setAdr(-1);
+			boolObj.setLevel(-1);
+			
+			/* Semanticka analiza */
+			SemAnalyzer sa = new SemAnalyzer();
+			prog.traverseBottomUp(sa);
+			
+			/* Ispis tabele simbola */
+			log.info("=====================================================");
+			Tab.dump();
+			
+			if(!p.errorDetected && sa.passed()){
 				log.info("Parsiranje uspesno zavrseno!");
 			}else{
 				log.error("Parsiranje NIJE uspesno zavrseno!");
 			}
 			
-		} 
-		finally {
-			if (br != null) try { br.close(); } catch (IOException e1) { log.error(e1.getMessage(), e1); }
 		}
-
+		finally {
+			if(br != null) try {br.close();} catch (IOException e1) {log.error(e1.getMessage());}
+		}
 	}
-	
-	
 }

@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 5/2/2026 18:16:50
+// 19/6/2026 20:6:21
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -9,24 +9,25 @@ public class EnumList implements SyntaxNode {
 
     private SyntaxNode parent;
     private int line;
-    private String I1;
+    private EnumName EnumName;
     private EnumElem EnumElem;
     private EnumElemNext EnumElemNext;
 
-    public EnumList (String I1, EnumElem EnumElem, EnumElemNext EnumElemNext) {
-        this.I1=I1;
+    public EnumList (EnumName EnumName, EnumElem EnumElem, EnumElemNext EnumElemNext) {
+        this.EnumName=EnumName;
+        if(EnumName!=null) EnumName.setParent(this);
         this.EnumElem=EnumElem;
         if(EnumElem!=null) EnumElem.setParent(this);
         this.EnumElemNext=EnumElemNext;
         if(EnumElemNext!=null) EnumElemNext.setParent(this);
     }
 
-    public String getI1() {
-        return I1;
+    public EnumName getEnumName() {
+        return EnumName;
     }
 
-    public void setI1(String I1) {
-        this.I1=I1;
+    public void setEnumName(EnumName EnumName) {
+        this.EnumName=EnumName;
     }
 
     public EnumElem getEnumElem() {
@@ -66,17 +67,20 @@ public class EnumList implements SyntaxNode {
     }
 
     public void childrenAccept(Visitor visitor) {
+        if(EnumName!=null) EnumName.accept(visitor);
         if(EnumElem!=null) EnumElem.accept(visitor);
         if(EnumElemNext!=null) EnumElemNext.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
+        if(EnumName!=null) EnumName.traverseTopDown(visitor);
         if(EnumElem!=null) EnumElem.traverseTopDown(visitor);
         if(EnumElemNext!=null) EnumElemNext.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
+        if(EnumName!=null) EnumName.traverseBottomUp(visitor);
         if(EnumElem!=null) EnumElem.traverseBottomUp(visitor);
         if(EnumElemNext!=null) EnumElemNext.traverseBottomUp(visitor);
         accept(visitor);
@@ -87,7 +91,10 @@ public class EnumList implements SyntaxNode {
         buffer.append(tab);
         buffer.append("EnumList(\n");
 
-        buffer.append(" "+tab+I1);
+        if(EnumName!=null)
+            buffer.append(EnumName.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
         buffer.append("\n");
 
         if(EnumElem!=null)

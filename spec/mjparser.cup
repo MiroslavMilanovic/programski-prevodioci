@@ -64,11 +64,13 @@ nonterminal VarAssign, VarAssignMore, EnumElem, EnumElemNext, MetodDecl, MetodRe
 nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, Condition, DesignatorStatement, Expression;
 nonterminal Designator, ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
 nonterminal CondTermList, CondTerm, CondFactList, CondFact, RelOp, AssignOp, ActParList, ActPar, ActParMore, AddopTermList, ExprCond;
-nonterminal AddOp, Term, MulopFactorList, MulOp, Factor, Unary, FactorSub, DesignatorName, DesignatorIndexMore;
+nonterminal AddOp, Term, MulopFactorList, MulOp, Factor, Unary, FactorSub, DesignatorName, DesignatorIndexMore, ProgramName, EnumName;
 
 precedence left ELSE;
 
-Program ::= (Program) PROG IDENT DeclarationList LBRACE MetodDeclList RBRACE;
+Program ::= (Program) PROG ProgramName DeclarationList LBRACE MetodDeclList RBRACE;
+
+ProgramName ::= (ProgramName) IDENT;
 
 DeclarationList ::= (Declaration_const) DeclarationList ConstList
 					|
@@ -109,7 +111,9 @@ Value ::=  	(Value_int) NUMBER
 			;
 
 
-EnumList ::= (EnumList) ENUM IDENT LBRACE EnumElem EnumElemNext RBRACE;
+EnumList ::= (EnumList) ENUM EnumName LBRACE EnumElem EnumElemNext RBRACE;
+
+EnumName ::= (EnumName) IDENT;
 
 EnumElem ::=    (EnumElem_normal) IDENT
 				|
@@ -151,7 +155,7 @@ VarListRec ::=  (VarListRec_rec) VarList VarListRec
 				|
 				(VarListRec_e)
 				;
-Type ::= IDENT;
+Type ::= (Type) IDENT;
 
 
 
@@ -175,13 +179,19 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement SEMI
 					|
 					(SingleStatement_return1) RETURN Expression SEMI
 					|
+					(SingleStatement_return1_cond) RETURN ExprCond SEMI
+					|
 					(SingleStatement_return2) RETURN SEMI
 					|
 					(SingleStatement_read) READ LPAREN Designator RPAREN SEMI
 					|
 					(SingleStatement_print1) PRINT LPAREN Expression RPAREN SEMI
 					|
+					(SingleStatement_print1_cond) PRINT LPAREN ExprCond RPAREN SEMI
+					|
 					(SingleStatement_print2) PRINT LPAREN Expression COMMA NUMBER RPAREN SEMI
+					|
+					(SingleStatement_print2_cond) PRINT LPAREN ExprCond COMMA NUMBER RPAREN SEMI
 					|
 					(SingleStatement_switch) SWITCH LPAREN Expression RPAREN LBRACE CaseStatementList RBRACE
 					|
@@ -251,7 +261,10 @@ ActParList ::= (ActParList_rec) ActPar ActParMore
 				(ActParList_e)
 				;
 
-ActPar ::= (ActPar) Expression;
+ActPar ::= (ActPar_expr) Expression
+			|
+			(ActPar_cond) ExprCond
+			;
 
 ActParMore ::= (ActParMore_comma) COMMA ActPar ActParMore
 				|
@@ -259,9 +272,9 @@ ActParMore ::= (ActParMore_comma) COMMA ActPar ActParMore
 				;
 
 Expression ::=  (Expression) AddopTermList;
-			
-ExprCond  ::=	(Expression_cond) Condition QMARK Expression COLON Expression;
-				
+
+ExprCond ::=	(Expression_cond) Condition QMARK Expression COLON Expression;
+
 AddopTermList ::=   (AddopTermList_add) AddopTermList AddOp Term
 					|
 					(AddopTermList_term) Term
@@ -293,7 +306,11 @@ FactorSub ::= 	(FactorSub_var) Designator
 				|
 				(FactorSub_new_arr) NEW Type LBRACKET Expression RBRACKET
 				|
+				(FactorSub_new_arr_cond) NEW Type LBRACKET ExprCond RBRACKET
+				|
 				(FactorSub_expr) LPAREN Expression RPAREN
+				|
+				(FactorSub_expr_cond) LPAREN ExprCond RPAREN
 				;
 
 Designator ::= 	(Designator_var) IDENT
@@ -303,6 +320,8 @@ Designator ::= 	(Designator_var) IDENT
 				(Designator_len) DesignatorName DOT LENGTH
 				|
 				(Designator_arr_index) DesignatorName LBRACKET Expression RBRACKET DesignatorIndexMore
+				|
+				(Designator_arr_index_cond) DesignatorName LBRACKET ExprCond RBRACKET DesignatorIndexMore
 				;
 				
 DesignatorName ::= (DesignatorName) IDENT;

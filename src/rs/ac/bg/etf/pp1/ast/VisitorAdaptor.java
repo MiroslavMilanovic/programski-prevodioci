@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 5/2/2026 18:16:50
+// 19/6/2026 20:6:21
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -36,10 +36,10 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(DesignatorStatement DesignatorStatement) { }
     public void visit(Statement Statement) { }
     public void visit(EnumElemNext EnumElemNext) { }
-    public void visit(Type Type) { }
     public void visit(VarAssign VarAssign) { }
     public void visit(CondFact CondFact) { }
     public void visit(FormPar FormPar) { }
+    public void visit(ActPar ActPar) { }
     public void visit(SingleStatement SingleStatement) { }
     public void visit(EnumElem EnumElem) { }
     public void visit(ConstAssignMore ConstAssignMore) { }
@@ -59,11 +59,14 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(DesignatorIndexMore_e DesignatorIndexMore_e) { visit(); }
     public void visit(DesignatorIndexMore_index DesignatorIndexMore_index) { visit(); }
     public void visit(DesignatorName DesignatorName) { visit(); }
+    public void visit(Designator_arr_index_cond Designator_arr_index_cond) { visit(); }
     public void visit(Designator_arr_index Designator_arr_index) { visit(); }
     public void visit(Designator_len Designator_len) { visit(); }
     public void visit(Designator_ident Designator_ident) { visit(); }
     public void visit(Designator_var Designator_var) { visit(); }
+    public void visit(FactorSub_expr_cond FactorSub_expr_cond) { visit(); }
     public void visit(FactorSub_expr FactorSub_expr) { visit(); }
+    public void visit(FactorSub_new_arr_cond FactorSub_new_arr_cond) { visit(); }
     public void visit(FactorSub_new_arr FactorSub_new_arr) { visit(); }
     public void visit(FactorSub_char FactorSub_char) { visit(); }
     public void visit(FactorSub_bool FactorSub_bool) { visit(); }
@@ -82,7 +85,8 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Expression Expression) { visit(); }
     public void visit(ActPar_e ActPar_e) { visit(); }
     public void visit(ActParMore_comma ActParMore_comma) { visit(); }
-    public void visit(ActPar ActPar) { visit(); }
+    public void visit(ActPar_cond ActPar_cond) { visit(); }
+    public void visit(ActPar_expr ActPar_expr) { visit(); }
     public void visit(ActParList_e ActParList_e) { visit(); }
     public void visit(ActParList_rec ActParList_rec) { visit(); }
     public void visit(DesignatorStatement_dec DesignatorStatement_dec) { visit(); }
@@ -112,10 +116,13 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Statements Statements) { visit(); }
     public void visit(SingleStatement_for SingleStatement_for) { visit(); }
     public void visit(SingleStatement_switch SingleStatement_switch) { visit(); }
+    public void visit(SingleStatement_print2_cond SingleStatement_print2_cond) { visit(); }
     public void visit(SingleStatement_print2 SingleStatement_print2) { visit(); }
+    public void visit(SingleStatement_print1_cond SingleStatement_print1_cond) { visit(); }
     public void visit(SingleStatement_print1 SingleStatement_print1) { visit(); }
     public void visit(SingleStatement_read SingleStatement_read) { visit(); }
     public void visit(SingleStatement_return2 SingleStatement_return2) { visit(); }
+    public void visit(SingleStatement_return1_cond SingleStatement_return1_cond) { visit(); }
     public void visit(SingleStatement_return1 SingleStatement_return1) { visit(); }
     public void visit(SingleStatement_continue SingleStatement_continue) { visit(); }
     public void visit(SingleStatement_break SingleStatement_break) { visit(); }
@@ -125,7 +132,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Statement_single Statement_single) { visit(); }
     public void visit(StatementList_e StatementList_e) { visit(); }
     public void visit(StatementList_rec StatementList_rec) { visit(); }
-    public void visit(TypeDerived1 TypeDerived1) { visit(); }
+    public void visit(Type Type) { visit(); }
     public void visit(VarListRec_e VarListRec_e) { visit(); }
     public void visit(VarListRec_rec VarListRec_rec) { visit(); }
     public void visit(FormParMore_e FormParMore_e) { visit(); }
@@ -143,6 +150,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(EnumElemNext_comma EnumElemNext_comma) { visit(); }
     public void visit(EnumElem_int EnumElem_int) { visit(); }
     public void visit(EnumElem_normal EnumElem_normal) { visit(); }
+    public void visit(EnumName EnumName) { visit(); }
     public void visit(EnumList EnumList) { visit(); }
     public void visit(Value_char Value_char) { visit(); }
     public void visit(Value_bool Value_bool) { visit(); }
@@ -160,6 +168,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Declaration_enum Declaration_enum) { visit(); }
     public void visit(Declaration_var Declaration_var) { visit(); }
     public void visit(Declaration_const Declaration_const) { visit(); }
+    public void visit(ProgramName ProgramName) { visit(); }
     public void visit(Program Program) { visit(); }
 
 

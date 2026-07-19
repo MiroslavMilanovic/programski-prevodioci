@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 5/2/2026 18:16:50
+// 19/6/2026 20:6:21
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -36,10 +36,10 @@ public interface Visitor {
     public void visit(DesignatorStatement DesignatorStatement);
     public void visit(Statement Statement);
     public void visit(EnumElemNext EnumElemNext);
-    public void visit(Type Type);
     public void visit(VarAssign VarAssign);
     public void visit(CondFact CondFact);
     public void visit(FormPar FormPar);
+    public void visit(ActPar ActPar);
     public void visit(SingleStatement SingleStatement);
     public void visit(EnumElem EnumElem);
     public void visit(ConstAssignMore ConstAssignMore);
@@ -59,11 +59,14 @@ public interface Visitor {
     public void visit(DesignatorIndexMore_e DesignatorIndexMore_e);
     public void visit(DesignatorIndexMore_index DesignatorIndexMore_index);
     public void visit(DesignatorName DesignatorName);
+    public void visit(Designator_arr_index_cond Designator_arr_index_cond);
     public void visit(Designator_arr_index Designator_arr_index);
     public void visit(Designator_len Designator_len);
     public void visit(Designator_ident Designator_ident);
     public void visit(Designator_var Designator_var);
+    public void visit(FactorSub_expr_cond FactorSub_expr_cond);
     public void visit(FactorSub_expr FactorSub_expr);
+    public void visit(FactorSub_new_arr_cond FactorSub_new_arr_cond);
     public void visit(FactorSub_new_arr FactorSub_new_arr);
     public void visit(FactorSub_char FactorSub_char);
     public void visit(FactorSub_bool FactorSub_bool);
@@ -82,7 +85,8 @@ public interface Visitor {
     public void visit(Expression Expression);
     public void visit(ActPar_e ActPar_e);
     public void visit(ActParMore_comma ActParMore_comma);
-    public void visit(ActPar ActPar);
+    public void visit(ActPar_cond ActPar_cond);
+    public void visit(ActPar_expr ActPar_expr);
     public void visit(ActParList_e ActParList_e);
     public void visit(ActParList_rec ActParList_rec);
     public void visit(DesignatorStatement_dec DesignatorStatement_dec);
@@ -112,10 +116,13 @@ public interface Visitor {
     public void visit(Statements Statements);
     public void visit(SingleStatement_for SingleStatement_for);
     public void visit(SingleStatement_switch SingleStatement_switch);
+    public void visit(SingleStatement_print2_cond SingleStatement_print2_cond);
     public void visit(SingleStatement_print2 SingleStatement_print2);
+    public void visit(SingleStatement_print1_cond SingleStatement_print1_cond);
     public void visit(SingleStatement_print1 SingleStatement_print1);
     public void visit(SingleStatement_read SingleStatement_read);
     public void visit(SingleStatement_return2 SingleStatement_return2);
+    public void visit(SingleStatement_return1_cond SingleStatement_return1_cond);
     public void visit(SingleStatement_return1 SingleStatement_return1);
     public void visit(SingleStatement_continue SingleStatement_continue);
     public void visit(SingleStatement_break SingleStatement_break);
@@ -125,7 +132,7 @@ public interface Visitor {
     public void visit(Statement_single Statement_single);
     public void visit(StatementList_e StatementList_e);
     public void visit(StatementList_rec StatementList_rec);
-    public void visit(TypeDerived1 TypeDerived1);
+    public void visit(Type Type);
     public void visit(VarListRec_e VarListRec_e);
     public void visit(VarListRec_rec VarListRec_rec);
     public void visit(FormParMore_e FormParMore_e);
@@ -143,6 +150,7 @@ public interface Visitor {
     public void visit(EnumElemNext_comma EnumElemNext_comma);
     public void visit(EnumElem_int EnumElem_int);
     public void visit(EnumElem_normal EnumElem_normal);
+    public void visit(EnumName EnumName);
     public void visit(EnumList EnumList);
     public void visit(Value_char Value_char);
     public void visit(Value_bool Value_bool);
@@ -160,6 +168,7 @@ public interface Visitor {
     public void visit(Declaration_enum Declaration_enum);
     public void visit(Declaration_var Declaration_var);
     public void visit(Declaration_const Declaration_const);
+    public void visit(ProgramName ProgramName);
     public void visit(Program Program);
 
 }

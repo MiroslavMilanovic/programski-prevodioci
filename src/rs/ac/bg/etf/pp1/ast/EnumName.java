@@ -1,15 +1,17 @@
 // generated with ast extension for cup
 // version 0.8
-// 5/2/2026 18:16:50
+// 19/6/2026 20:6:21
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class TypeDerived1 extends Type {
+public class EnumName implements SyntaxNode {
 
+    private SyntaxNode parent;
+    private int line;
     private String I1;
 
-    public TypeDerived1 (String I1) {
+    public EnumName (String I1) {
         this.I1=I1;
     }
 
@@ -19,6 +21,22 @@ public class TypeDerived1 extends Type {
 
     public void setI1(String I1) {
         this.I1=I1;
+    }
+
+    public SyntaxNode getParent() {
+        return parent;
+    }
+
+    public void setParent(SyntaxNode parent) {
+        this.parent=parent;
+    }
+
+    public int getLine() {
+        return line;
+    }
+
+    public void setLine(int line) {
+        this.line=line;
     }
 
     public void accept(Visitor visitor) {
@@ -39,13 +57,13 @@ public class TypeDerived1 extends Type {
     public String toString(String tab) {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
-        buffer.append("TypeDerived1(\n");
+        buffer.append("EnumName(\n");
 
         buffer.append(" "+tab+I1);
         buffer.append("\n");
 
         buffer.append(tab);
-        buffer.append(") [TypeDerived1]");
+        buffer.append(") [EnumName]");
         return buffer.toString();
     }
 }

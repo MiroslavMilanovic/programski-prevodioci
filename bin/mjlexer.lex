@@ -35,6 +35,8 @@ import java_cup.runtime.Symbol;
 "\b" 	{ }
 "\t" 	{ }
 "\r\n" 	{ }
+"\n" 	{ }
+"\r" 	{ }
 "\f" 	{ }
 
 "program"   { return new_symbol(sym.PROG, yytext());} 	
@@ -89,6 +91,8 @@ import java_cup.runtime.Symbol;
 "//" 				{ yybegin(COMMENT);}
 <COMMENT> .			{ yybegin(COMMENT);}
 <COMMENT> "\r\n"	{ yybegin(YYINITIAL);}
+<COMMENT> "\n"		{ yybegin(YYINITIAL);}
+<COMMENT> "\r"		{ yybegin(YYINITIAL);}
 
 [0-9]+ 							{ return new_symbol(sym.NUMBER, new Integer (yytext())); }
 "'"."'"							{ return new_symbol(sym.CHARACTER, new Character (yytext().charAt(1))); }

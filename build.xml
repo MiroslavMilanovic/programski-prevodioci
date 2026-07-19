@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="MJCompilerA" basedir=".">
-	
+<project name="MJCompilerA" basedir="." default="compile">
+
 	<target name="delete">
 			<delete>
 				<fileset dir="src/rs/ac/bg/etf/pp1">
-					<!--<exclude name = ""/>-->
 					<exclude name = "util/Log4JUtils.java"></exclude>
+					<exclude name = "SemAnalyzer.java"></exclude>
+					<exclude name = "CodeGenerator.java"></exclude>
 				</fileset>
 			</delete>
 	</target>
@@ -39,11 +40,12 @@
 	</target>
 
 	<target name="compile" depends="repackage">
-		<javac srcdir="src/rs/ac/bg/etf/pp1" includeantruntime="false">
+		<javac srcdir="src/rs/ac/bg/etf/pp1" includeantruntime="false" source="1.8" target="1.8">
 			<classpath>
 				<pathelement path="lib/JFlex.jar"/>
 				<pathelement path="lib/cup_v10k.jar"/>
 				<pathelement path="lib/log4j-1.2.17.jar"/>
+				<pathelement path="lib/symboltable-1-1.jar"/>
 			</classpath>
 		</javac>
 	</target>

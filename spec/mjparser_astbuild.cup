@@ -113,10 +113,14 @@ nonterminal Unary Unary;
 nonterminal FactorSub FactorSub;
 nonterminal DesignatorName DesignatorName;
 nonterminal DesignatorIndexMore DesignatorIndexMore;
+nonterminal ProgramName ProgramName;
+nonterminal EnumName EnumName;
 
 precedence left ELSE;
 
-Program ::= (Program) PROG IDENT:I1 DeclarationList:D2 LBRACE MetodDeclList:M3 RBRACE {: RESULT=new Program(I1, D2, M3); RESULT.setLine(I1left); :};
+Program ::= (Program) PROG ProgramName:P1 DeclarationList:D2 LBRACE MetodDeclList:M3 RBRACE {: RESULT=new Program(P1, D2, M3); RESULT.setLine(P1left); :};
+
+ProgramName ::= (ProgramName) IDENT:I1 {: RESULT=new ProgramName(I1); RESULT.setLine(I1left); :};
 
 DeclarationList ::= (Declaration_const) DeclarationList:D1 ConstList:C2 {: RESULT=new Declaration_const(D1, C2); RESULT.setLine(D1left); :}
 					|
@@ -157,7 +161,9 @@ Value ::=  	(Value_int) NUMBER:N1 {: RESULT=new Value_int(N1); RESULT.setLine(N1
 			;
 
 
-EnumList ::= (EnumList) ENUM IDENT:I1 LBRACE EnumElem:E2 EnumElemNext:E3 RBRACE {: RESULT=new EnumList(I1, E2, E3); RESULT.setLine(I1left); :};
+EnumList ::= (EnumList) ENUM EnumName:E1 LBRACE EnumElem:E2 EnumElemNext:E3 RBRACE {: RESULT=new EnumList(E1, E2, E3); RESULT.setLine(E1left); :};
+
+EnumName ::= (EnumName) IDENT:I1 {: RESULT=new EnumName(I1); RESULT.setLine(I1left); :};
 
 EnumElem ::=    (EnumElem_normal) IDENT:I1 {: RESULT=new EnumElem_normal(I1); RESULT.setLine(I1left); :}
 				|
@@ -199,7 +205,7 @@ VarListRec ::=  (VarListRec_rec) VarList:V1 VarListRec:V2 {: RESULT=new VarListR
 				|
 				(VarListRec_e) {: RESULT=new VarListRec_e(); :}
 				;
-Type ::= IDENT:I1 {: RESULT=new TypeDerived1(I1); RESULT.setLine(I1left); :};
+Type ::= (Type) IDENT:I1 {: RESULT=new Type(I1); RESULT.setLine(I1left); :};
 
 
 
@@ -223,13 +229,19 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement:D1 SEMI {: RESULT=n
 					|
 					(SingleStatement_return1) RETURN Expression:E1 SEMI {: RESULT=new SingleStatement_return1(E1); RESULT.setLine(E1left); :}
 					|
+					(SingleStatement_return1_cond) RETURN ExprCond:E1 SEMI {: RESULT=new SingleStatement_return1_cond(E1); RESULT.setLine(E1left); :}
+					|
 					(SingleStatement_return2) RETURN SEMI {: RESULT=new SingleStatement_return2(); :}
 					|
 					(SingleStatement_read) READ LPAREN Designator:D1 RPAREN SEMI {: RESULT=new SingleStatement_read(D1); RESULT.setLine(D1left); :}
 					|
 					(SingleStatement_print1) PRINT LPAREN Expression:E1 RPAREN SEMI {: RESULT=new SingleStatement_print1(E1); RESULT.setLine(E1left); :}
 					|
+					(SingleStatement_print1_cond) PRINT LPAREN ExprCond:E1 RPAREN SEMI {: RESULT=new SingleStatement_print1_cond(E1); RESULT.setLine(E1left); :}
+					|
 					(SingleStatement_print2) PRINT LPAREN Expression:E1 COMMA NUMBER:N2 RPAREN SEMI {: RESULT=new SingleStatement_print2(E1, N2); RESULT.setLine(E1left); :}
+					|
+					(SingleStatement_print2_cond) PRINT LPAREN ExprCond:E1 COMMA NUMBER:N2 RPAREN SEMI {: RESULT=new SingleStatement_print2_cond(E1, N2); RESULT.setLine(E1left); :}
 					|
 					(SingleStatement_switch) SWITCH LPAREN Expression:E1 RPAREN LBRACE CaseStatementList:C2 RBRACE {: RESULT=new SingleStatement_switch(E1, C2); RESULT.setLine(E1left); :}
 					|
@@ -299,7 +311,10 @@ ActParList ::= (ActParList_rec) ActPar:A1 ActParMore:A2 {: RESULT=new ActParList
 				(ActParList_e) {: RESULT=new ActParList_e(); :}
 				;
 
-ActPar ::= (ActPar) Expression:E1 {: RESULT=new ActPar(E1); RESULT.setLine(E1left); :};
+ActPar ::= (ActPar_expr) Expression:E1 {: RESULT=new ActPar_expr(E1); RESULT.setLine(E1left); :}
+			|
+			(ActPar_cond) ExprCond:E1 {: RESULT=new ActPar_cond(E1); RESULT.setLine(E1left); :}
+			;
 
 ActParMore ::= (ActParMore_comma) COMMA ActPar:A1 ActParMore:A2 {: RESULT=new ActParMore_comma(A1, A2); RESULT.setLine(A1left); :}
 				|
@@ -307,9 +322,9 @@ ActParMore ::= (ActParMore_comma) COMMA ActPar:A1 ActParMore:A2 {: RESULT=new Ac
 				;
 
 Expression ::=  (Expression) AddopTermList:A1 {: RESULT=new Expression(A1); RESULT.setLine(A1left); :};
-			
-ExprCond  ::=	(Expression_cond) Condition:C1 QMARK Expression:E2 COLON Expression:E3 {: RESULT=new Expression_cond(C1, E2, E3); RESULT.setLine(C1left); :};
-				
+
+ExprCond ::=	(Expression_cond) Condition:C1 QMARK Expression:E2 COLON Expression:E3 {: RESULT=new Expression_cond(C1, E2, E3); RESULT.setLine(C1left); :};
+
 AddopTermList ::=   (AddopTermList_add) AddopTermList:A1 AddOp:A2 Term:T3 {: RESULT=new AddopTermList_add(A1, A2, T3); RESULT.setLine(A1left); :}
 					|
 					(AddopTermList_term) Term:T1 {: RESULT=new AddopTermList_term(T1); RESULT.setLine(T1left); :}
@@ -341,7 +356,11 @@ FactorSub ::= 	(FactorSub_var) Designator:D1 {: RESULT=new FactorSub_var(D1); RE
 				|
 				(FactorSub_new_arr) NEW Type:T1 LBRACKET Expression:E2 RBRACKET {: RESULT=new FactorSub_new_arr(T1, E2); RESULT.setLine(T1left); :}
 				|
+				(FactorSub_new_arr_cond) NEW Type:T1 LBRACKET ExprCond:E2 RBRACKET {: RESULT=new FactorSub_new_arr_cond(T1, E2); RESULT.setLine(T1left); :}
+				|
 				(FactorSub_expr) LPAREN Expression:E1 RPAREN {: RESULT=new FactorSub_expr(E1); RESULT.setLine(E1left); :}
+				|
+				(FactorSub_expr_cond) LPAREN ExprCond:E1 RPAREN {: RESULT=new FactorSub_expr_cond(E1); RESULT.setLine(E1left); :}
 				;
 
 Designator ::= 	(Designator_var) IDENT:I1 {: RESULT=new Designator_var(I1); RESULT.setLine(I1left); :}
@@ -351,6 +370,8 @@ Designator ::= 	(Designator_var) IDENT:I1 {: RESULT=new Designator_var(I1); RESU
 				(Designator_len) DesignatorName:D1 DOT LENGTH {: RESULT=new Designator_len(D1); RESULT.setLine(D1left); :}
 				|
 				(Designator_arr_index) DesignatorName:D1 LBRACKET Expression:E2 RBRACKET DesignatorIndexMore:D3 {: RESULT=new Designator_arr_index(D1, E2, D3); RESULT.setLine(D1left); :}
+				|
+				(Designator_arr_index_cond) DesignatorName:D1 LBRACKET ExprCond:E2 RBRACKET DesignatorIndexMore:D3 {: RESULT=new Designator_arr_index_cond(D1, E2, D3); RESULT.setLine(D1left); :}
 				;
 				
 DesignatorName ::= (DesignatorName) IDENT:I1 {: RESULT=new DesignatorName(I1); RESULT.setLine(I1left); :};

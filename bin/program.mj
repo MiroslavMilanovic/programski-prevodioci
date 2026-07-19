@@ -1,0 +1,19 @@
+program p
+
+const int a = 4, b = 2;
+int c, d;
+enum Broj { NULA, JEDAN = 1, TRI = 3, PET = 5}
+{
+	int f(char ch, int a, int arg) int x; int null;
+	{
+	x = arg;
+	}
+	void main() int x, i; int arr[];
+	{
+		x = i;
+	}
+	char f(char ch, int a, int arg) int x; int null;
+	{
+	x = arg;
+	}
+}
