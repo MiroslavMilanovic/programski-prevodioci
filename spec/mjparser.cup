@@ -61,11 +61,11 @@ terminal Character CHARACTER;
 
 nonterminal Program, DeclarationList, MetodDeclList, ConstList, VarList, EnumList, ConstAssign, ConstAssignMore, Type, Value;
 nonterminal VarAssign, VarAssignMore, EnumElem, EnumElemNext, MetodDecl, MetodRetName, FormParList, VarListRec, StatementList;
-nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, Condition, DesignatorStatement;
+nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, DesignatorStatement;
 nonterminal ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
-nonterminal CondTermList, CondTerm, CondFactList, CondFact, RelOp, AssignOp, ActParList, ActPar, ActParMore, ExprCond;
+nonterminal RelOp, AssignOp, ActParList, ActPar, ActParMore;
 nonterminal AddOp, MulOp, Unary, DesignatorName, ProgramName, EnumName;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore;
 
 precedence left ELSE;

@@ -15,12 +15,17 @@ enum Boja { CRVENA, ZELENA, PLAVA = 5, LJUBICASTA }
 		return p + q;
 	}
 
-	void main() int rezultat, pom;
+	void main() int rezultat, pom; char c;
 	{
 		x = 10;
-		y = -x;
+		y = 1;
+		y++;
 		pom = (x + y) * 2;
 		rezultat = pom / 2 - x % 3;
 		niz = new int[x + 1];
+		if(ok)x = 1;
+		if (x > 0 && y < 10 || ok) {}
+		x = ok ? 1 : 2;
+		y = 1 + (ok ? 2 : 3);
 	}
 }

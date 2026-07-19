@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 0:21:3
+// 20/6/2026 1:46:37
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -9,6 +9,8 @@ public class Condition implements SyntaxNode {
 
     private SyntaxNode parent;
     private int line;
+    public rs.etf.pp1.symboltable.concepts.Struct struct = null;
+
     private CondTermList CondTermList;
 
     public Condition (CondTermList CondTermList) {

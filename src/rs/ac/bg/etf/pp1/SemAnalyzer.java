@@ -330,6 +330,129 @@ public class SemAnalyzer extends VisitorAdaptor {
 	public void visit(Expression expression) {
 	    expression.struct = expression.getAddopTermList().struct;
 	}
+	
+	/*NAREDBE DODELE*/
+	@Override
+	public void visit(DesignatorStatement_assign designatorStatement_assign) {
+	    Obj obj = designatorStatement_assign.getDesignator().obj;
+	    if (obj.getKind() != Obj.Var && obj.getKind() != Obj.Elem && obj.getKind() != Obj.Fld) {
+	        report_error("Designator mora oznacavati promenljivu, element niza ili polje", designatorStatement_assign);
+	    }
+	    else if (!designatorStatement_assign.getExpression().struct.assignableTo(obj.getType())) {
+	        report_error("Tip izraza nije kompatibilan sa tipom dodele", designatorStatement_assign);
+	    }
+	}
+	@Override
+	public void visit(DesignatorStatement_inc designatorStatement_inc) {
+	    Obj obj = designatorStatement_inc.getDesignator().obj;
+	    if (obj.getKind() != Obj.Var && obj.getKind() != Obj.Elem && obj.getKind() != Obj.Fld) {
+	        report_error("Designator mora oznacavati promenljivu, element niza ili polje", designatorStatement_inc);
+	    }
+	    else if (!obj.getType().equals(Tab.intType)) {
+	        report_error("Designator za ++ mora biti tipa int", designatorStatement_inc);
+	    }
+	}
+	@Override
+	public void visit(DesignatorStatement_dec designatorStatement_dec) {
+	    Obj obj = designatorStatement_dec.getDesignator().obj;
+	    if (obj.getKind() != Obj.Var && obj.getKind() != Obj.Elem && obj.getKind() != Obj.Fld) {
+	        report_error("Designator mora oznacavati promenljivu, element niza ili polje", designatorStatement_dec);
+	    }
+	    else if (!obj.getType().equals(Tab.intType)) {
+	        report_error("Designator za -- mora biti tipa int", designatorStatement_dec);
+	    }
+	}
+	/*NAREDBE UPITA*/
+	@Override
+	public void visit(CondFact_expr condFact_expr) {
+	    if (!condFact_expr.getExpression().struct.equals(boolType)) {
+	        report_error("Uslov mora biti tipa bool", condFact_expr);
+	        condFact_expr.struct = Tab.noType;
+	    } else {
+	        condFact_expr.struct = boolType;
+	    }
+	}
+	@Override
+	public void visit(CondFact_expr_relop_expr condFact_expr_relop_expr) {
+	    Struct left = condFact_expr_relop_expr.getExpression().struct;
+	    Struct right = condFact_expr_relop_expr.getExpression1().struct;
+	    if (!left.compatibleWith(right)) {
+	        report_error("Tipovi u poredjenju nisu kompatibilni", condFact_expr_relop_expr);
+	        condFact_expr_relop_expr.struct = Tab.noType;
+	    } else {
+	        condFact_expr_relop_expr.struct = boolType;
+	    }
+	}
+	@Override
+	public void visit(CondFactList_cf condFactList_cf) {
+	    condFactList_cf.struct = condFactList_cf.getCondFact().struct;
+	}
+	@Override
+	public void visit(CondFactList_and condFactList_and) {
+	    if (condFactList_and.getCondFactList().struct.equals(boolType)
+	            && condFactList_and.getCondFact().struct.equals(boolType)) {
+	        condFactList_and.struct = boolType;
+	    } else {
+	        report_error("Operandi && moraju biti tipa bool", condFactList_and);
+	        condFactList_and.struct = Tab.noType;
+	    }
+	}
+	@Override
+	public void visit(CondTerm condTerm) {
+	    condTerm.struct = condTerm.getCondFactList().struct;
+	}
+	@Override
+	public void visit(CondTermList_ct condTermList_ct) {
+	    condTermList_ct.struct = condTermList_ct.getCondTerm().struct;
+	}
+	@Override
+	public void visit(CondTermList_or condTermList_or) {
+	    if (condTermList_or.getCondTermList().struct.equals(boolType)
+	            && condTermList_or.getCondTerm().struct.equals(boolType)) {
+	        condTermList_or.struct = boolType;
+	    } else {
+	        report_error("Operandi || moraju biti tipa bool", condTermList_or);
+	        condTermList_or.struct = Tab.noType;
+	    }
+	}
+	@Override
+	public void visit(Condition condition) {
+	    condition.struct = condition.getCondTermList().struct;
+	}
+	
+	/*UPITI I DODELE SA TERNARNIM OPERATOROM*/
+	@Override
+	public void visit(Expression_cond expression_cond) {
+	    Struct left = expression_cond.getExpression().struct;
+	    Struct right = expression_cond.getExpression1().struct;
+	    if (!left.equals(right)) {
+	        report_error("Grane ternarnog operatora moraju biti istog tipa", expression_cond);
+	        expression_cond.struct = Tab.noType;
+	    } else {
+	        expression_cond.struct = left;
+	    }
+	}
+	@Override
+	public void visit(DesignatorStatement_assign_cond designatorStatement_assign_cond) {
+	    Obj obj = designatorStatement_assign_cond.getDesignator().obj;
+	    if (obj.getKind() != Obj.Var && obj.getKind() != Obj.Elem && obj.getKind() != Obj.Fld) {
+	        report_error("Designator mora oznacavati promenljivu, element niza ili polje", designatorStatement_assign_cond);
+	    }
+	    else if (!designatorStatement_assign_cond.getExprCond().struct.assignableTo(obj.getType())) {
+	        report_error("Tip izraza nije kompatibilan sa tipom dodele", designatorStatement_assign_cond);
+	    }
+	}
+	@Override
+	public void visit(FactorSub_expr_cond factorSub_expr_cond) {
+	    factorSub_expr_cond.struct = factorSub_expr_cond.getExprCond().struct;
+	}
+	@Override
+	public void visit(FactorSub_new_arr_cond factorSub_new_arr_cond) {
+	    if (!factorSub_new_arr_cond.getExprCond().struct.equals(Tab.intType)) {
+	        report_error("Velicina niza mora biti tipa int", factorSub_new_arr_cond);
+	    }
+	    factorSub_new_arr_cond.struct = new Struct(Struct.Array, currentType);
+	}
 }
 
 
