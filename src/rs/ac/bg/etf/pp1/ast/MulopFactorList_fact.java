@@ -1,15 +1,15 @@
 // generated with ast extension for cup
 // version 0.8
-// 19/6/2026 20:6:21
+// 20/6/2026 0:21:3
 
 
 package rs.ac.bg.etf.pp1.ast;
 
-public class MulopFactorList_factor extends MulopFactorList {
+public class MulopFactorList_fact extends MulopFactorList {
 
     private Factor Factor;
 
-    public MulopFactorList_factor (Factor Factor) {
+    public MulopFactorList_fact (Factor Factor) {
         this.Factor=Factor;
         if(Factor!=null) Factor.setParent(this);
     }
@@ -43,7 +43,7 @@ public class MulopFactorList_factor extends MulopFactorList {
     public String toString(String tab) {
         StringBuffer buffer=new StringBuffer();
         buffer.append(tab);
-        buffer.append("MulopFactorList_factor(\n");
+        buffer.append("MulopFactorList_fact(\n");
 
         if(Factor!=null)
             buffer.append(Factor.toString("  "+tab));
@@ -52,7 +52,7 @@ public class MulopFactorList_factor extends MulopFactorList {
         buffer.append("\n");
 
         buffer.append(tab);
-        buffer.append(") [MulopFactorList_factor]");
+        buffer.append(") [MulopFactorList_fact]");
         return buffer.toString();
     }
 }

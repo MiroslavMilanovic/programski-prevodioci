@@ -61,10 +61,12 @@ terminal Character CHARACTER;
 
 nonterminal Program, DeclarationList, MetodDeclList, ConstList, VarList, EnumList, ConstAssign, ConstAssignMore, Type, Value;
 nonterminal VarAssign, VarAssignMore, EnumElem, EnumElemNext, MetodDecl, MetodRetName, FormParList, VarListRec, StatementList;
-nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, Condition, DesignatorStatement, Expression;
-nonterminal Designator, ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
-nonterminal CondTermList, CondTerm, CondFactList, CondFact, RelOp, AssignOp, ActParList, ActPar, ActParMore, AddopTermList, ExprCond;
-nonterminal AddOp, Term, MulopFactorList, MulOp, Factor, Unary, FactorSub, DesignatorName, DesignatorIndexMore, ProgramName, EnumName;
+nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, Condition, DesignatorStatement;
+nonterminal ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
+nonterminal CondTermList, CondTerm, CondFactList, CondFact, RelOp, AssignOp, ActParList, ActPar, ActParMore, ExprCond;
+nonterminal AddOp, MulOp, Unary, DesignatorName, ProgramName, EnumName;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore;
 
 precedence left ELSE;
 
@@ -284,7 +286,7 @@ Term ::= (Term) MulopFactorList;
 
 MulopFactorList ::= (MulopFactorList_mul) MulopFactorList MulOp Factor
 					|
-					(MulopFactorList_factor) Factor
+					(MulopFactorList_fact) Factor
 					;
 					
 Factor ::= (Factor) Unary FactorSub;

@@ -86,8 +86,6 @@ nonterminal Statements Statements;
 nonterminal ElseStatement ElseStatement;
 nonterminal Condition Condition;
 nonterminal DesignatorStatement DesignatorStatement;
-nonterminal Expression Expression;
-nonterminal Designator Designator;
 nonterminal ForDesignatorStatement ForDesignatorStatement;
 nonterminal ForCondition ForCondition;
 nonterminal CaseStatementList CaseStatementList;
@@ -102,19 +100,15 @@ nonterminal AssignOp AssignOp;
 nonterminal ActParList ActParList;
 nonterminal ActPar ActPar;
 nonterminal ActParMore ActParMore;
-nonterminal AddopTermList AddopTermList;
 nonterminal ExprCond ExprCond;
 nonterminal AddOp AddOp;
-nonterminal Term Term;
-nonterminal MulopFactorList MulopFactorList;
 nonterminal MulOp MulOp;
-nonterminal Factor Factor;
 nonterminal Unary Unary;
-nonterminal FactorSub FactorSub;
 nonterminal DesignatorName DesignatorName;
-nonterminal DesignatorIndexMore DesignatorIndexMore;
 nonterminal ProgramName ProgramName;
 nonterminal EnumName EnumName;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore;
 
 precedence left ELSE;
 
@@ -334,7 +328,7 @@ Term ::= (Term) MulopFactorList:M1 {: RESULT=new Term(M1); RESULT.setLine(M1left
 
 MulopFactorList ::= (MulopFactorList_mul) MulopFactorList:M1 MulOp:M2 Factor:F3 {: RESULT=new MulopFactorList_mul(M1, M2, F3); RESULT.setLine(M1left); :}
 					|
-					(MulopFactorList_factor) Factor:F1 {: RESULT=new MulopFactorList_factor(F1); RESULT.setLine(F1left); :}
+					(MulopFactorList_fact) Factor:F1 {: RESULT=new MulopFactorList_fact(F1); RESULT.setLine(F1left); :}
 					;
 					
 Factor ::= (Factor) Unary:U1 FactorSub:F2 {: RESULT=new Factor(U1, F2); RESULT.setLine(U1left); :};

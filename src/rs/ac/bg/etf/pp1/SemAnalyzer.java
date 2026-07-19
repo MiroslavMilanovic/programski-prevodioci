@@ -236,6 +236,100 @@ public class SemAnalyzer extends VisitorAdaptor {
 		    currentMethod.setLevel(currentMethod.getLevel() + 1);
 		}
 	}
+	
+	/*CONTEXT CONDITIONS*/
+	@Override
+	public void visit(FactorSub_char factorSub_char) {
+		factorSub_char.struct = Tab.charType;
+	}
+	@Override
+	public void visit(FactorSub_num factorSub_num) {
+		factorSub_num.struct = Tab.intType;
+	}
+	@Override
+	public void visit(FactorSub_bool factorSub_bool) {
+		factorSub_bool.struct = boolType;
+	}
+	@Override
+	public void visit(Designator_var designator_var) {
+	    Obj obj = Tab.find(designator_var.getI1());
+	    if (obj == Tab.noObj) {
+	        report_error("nepostojece ime: " + designator_var.getI1(), designator_var);
+	    }
+	    designator_var.obj = obj;
+	}
+
+	@Override
+	public void visit(FactorSub_var factorSub_var) {
+	    factorSub_var.struct = factorSub_var.getDesignator().obj.getType();
+	}
+	@Override
+	public void visit(FactorSub_expr factorSub_expr) {
+		factorSub_expr.struct = factorSub_expr.getExpression().struct;
+	}
+	@Override
+	public void visit(FactorSub_new_arr factorSub_new_arr) {
+	    if (!factorSub_new_arr.getExpression().struct.equals(Tab.intType)) {
+	        report_error("Velicina niza mora biti tipa int", factorSub_new_arr);
+	    }
+	    factorSub_new_arr.struct = new Struct(Struct.Array, currentType);
+	}
+	
+	@Override
+	public void visit(Factor factor) {
+		if(factor.getUnary() instanceof Unary_m) {
+			if(factor.getFactorSub().struct.equals(Tab.intType)) {
+				factor.struct = Tab.intType;
+			}
+			else {
+				report_error("Negacija ne int tipa", factor);
+				factor.struct = Tab.noType;
+			}
+		}
+		else factor.struct = factor.getFactorSub().struct;
+	}
+	
+	@Override
+	public void visit(MulopFactorList_fact mulopFactorList_fact) {
+		mulopFactorList_fact.struct = mulopFactorList_fact.getFactor().struct;
+	}
+
+	@Override
+	public void visit(MulopFactorList_mul mulopFactorList_mul) {
+	    if (mulopFactorList_mul.getMulopFactorList().struct.equals(Tab.intType)
+	            && mulopFactorList_mul.getFactor().struct.equals(Tab.intType)) {
+	        mulopFactorList_mul.struct = Tab.intType;
+	    } else {
+	        report_error("Operandi mnozenja/deljenja moraju biti int", mulopFactorList_mul);
+	        mulopFactorList_mul.struct = Tab.noType;
+	    }
+	}
+
+	@Override
+	public void visit(Term term) {
+	    term.struct = term.getMulopFactorList().struct;
+	}
+
+	@Override
+	public void visit(AddopTermList_term addopTermList_term) {
+	    addopTermList_term.struct = addopTermList_term.getTerm().struct;
+	}
+
+	@Override
+	public void visit(AddopTermList_add addopTermList_add) {
+	    if (addopTermList_add.getAddopTermList().struct.equals(Tab.intType)
+	            && addopTermList_add.getTerm().struct.equals(Tab.intType)) {
+	        addopTermList_add.struct = Tab.intType;
+	    } else {
+	        report_error("Operandi sabiranja/oduzimanja moraju biti int", addopTermList_add);
+	        addopTermList_add.struct = Tab.noType;
+	    }
+	}
+
+	@Override
+	public void visit(Expression expression) {
+	    expression.struct = expression.getAddopTermList().struct;
+	}
 }
 
 

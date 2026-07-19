@@ -1,19 +1,26 @@
-program p
+program Test
 
-const int a = 4, b = 2;
-int c, d;
-enum Broj { NULA, JEDAN = 1, TRI = 3, PET = 5}
+const int a = 5, b = 2;
+const char znak = 'x';
+const bool ok = true;
+
+int x, y;
+int niz[];
+
+enum Boja { CRVENA, ZELENA, PLAVA = 5, LJUBICASTA }
+
 {
-	int f(char ch, int a, int arg) int x; int null;
+	int sabiranje(int p, int q)
 	{
-	x = arg;
+		return p + q;
 	}
-	void main() int x, i; int arr[];
+
+	void main() int rezultat, pom;
 	{
-		x = i;
-	}
-	char f(char ch, int a, int arg) int x; int null;
-	{
-	x = arg;
+		x = 10;
+		y = -x;
+		pom = (x + y) * 2;
+		rezultat = pom / 2 - x % 3;
+		niz = new int[x + 1];
 	}
 }
