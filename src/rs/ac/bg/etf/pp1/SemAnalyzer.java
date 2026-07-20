@@ -528,6 +528,126 @@ public class SemAnalyzer extends VisitorAdaptor {
 	        designator_ident.obj = found;
 	    }
 	}
+	
+	/*READ, PRINT I RETURN PROVERE*/
+	/*READ*/
+	@Override
+	public void visit(SingleStatement_read singleStatement_read) {
+	    Obj obj = singleStatement_read.getDesignator().obj;
+	    if (obj.getKind() != Obj.Var && obj.getKind() != Obj.Elem && obj.getKind() != Obj.Fld) {
+	        report_error("Designator za read mora oznacavati promenljivu, element niza ili polje", singleStatement_read);
+	    }
+	    else if (!obj.getType().equals(Tab.intType) && !obj.getType().equals(Tab.charType) && !obj.getType().equals(boolType)) {
+	        report_error("Designator za read mora biti tipa int, char ili bool", singleStatement_read);
+	    }
+	}
+	/*PRINT*/
+	@Override
+	public void visit(SingleStatement_print1 singleStatement_print1) {
+	    Struct type = singleStatement_print1.getExpression().struct;
+	    if (!type.equals(Tab.intType) && !type.equals(Tab.charType) && !type.equals(boolType)) {
+	        report_error("Izraz u print mora biti tipa int, char ili bool", singleStatement_print1);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_print2 singleStatement_print2) {
+	    Struct type = singleStatement_print2.getExpression().struct;
+	    if (!type.equals(Tab.intType) && !type.equals(Tab.charType) && !type.equals(boolType)) {
+	        report_error("Izraz u print mora biti tipa int, char ili bool", singleStatement_print2);
+	    }
+	}
+	@Override
+	public void visit(SingleStatement_print1_cond singleStatement_print1_cond) {
+	    Struct type = singleStatement_print1_cond.getExprCond().struct;
+	    if (!type.equals(Tab.intType) && !type.equals(Tab.charType) && !type.equals(boolType)) {
+	        report_error("Izraz u print mora biti tipa int, char ili bool", singleStatement_print1_cond);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_print2_cond singleStatement_print2_cond) {
+	    Struct type = singleStatement_print2_cond.getExprCond().struct;
+	    if (!type.equals(Tab.intType) && !type.equals(Tab.charType) && !type.equals(boolType)) {
+	        report_error("Izraz u print mora biti tipa int, char ili bool", singleStatement_print2_cond);
+	    }
+	}
+	/*RETURN*/
+	@Override
+	public void visit(SingleStatement_return1 singleStatement_return1) {
+	    if (!singleStatement_return1.getExpression().struct.equals(currentMethod.getType())) {
+	        report_error("Tip povratne vrednosti se ne poklapa sa povratnim tipom metode", singleStatement_return1);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_return1_cond singleStatement_return1_cond) {
+	    if (!singleStatement_return1_cond.getExprCond().struct.equals(currentMethod.getType())) {
+	        report_error("Tip povratne vrednosti se ne poklapa sa povratnim tipom metode", singleStatement_return1_cond);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_return2 singleStatement_return2) {
+	    if (!currentMethod.getType().equals(Tab.noType)) {
+	        report_error("Metoda mora vratiti vrednost (nije void)", singleStatement_return2);
+	    }
+	}
+	
+	/*PROVERA POZIVA FUNKCIJE*/
+	private void checkCall(Obj methodObj, ActParList actParList, SyntaxNode info) {
+	    if (methodObj.getKind() != Obj.Meth) {
+	        report_error("Designator mora oznacavati metodu", info);
+	        return;
+	    }
+	    java.util.List<Struct> actual = new java.util.ArrayList<Struct>();
+	    if (actParList instanceof ActParList_rec) {
+	        ActParList_rec rec = (ActParList_rec) actParList;
+	        actual.add(rec.getActPar().struct);
+	        ActParMore more = rec.getActParMore();
+	        while (more instanceof ActParMore_comma) {
+	            ActParMore_comma comma = (ActParMore_comma) more;
+	            actual.add(comma.getActPar().struct);
+	            more = comma.getActParMore();
+	        }
+	    }
+	    java.util.List<Obj> formals = new java.util.ArrayList<Obj>();
+	    for (Obj local : methodObj.getLocalSymbols()) {
+	        if (local.getFpPos() != 0) formals.add(local);
+	    }
+	    if (actual.size() != formals.size()) {
+	        report_error("Broj argumenata se ne poklapa sa brojem formalnih parametara", info);
+	        return;
+	    }
+	    for (int i = 0; i < actual.size(); i++) {
+	        if (!actual.get(i).assignableTo(formals.get(i).getType())) {
+	            report_error("Tip argumenta " + (i + 1) + " nije kompatibilan sa formalnim parametrom", info);
+	        }
+	    }
+	}
+	
+	@Override
+	public void visit(ActPar_expr actPar_expr) {
+	    actPar_expr.struct = actPar_expr.getExpression().struct;
+	}
+
+	@Override
+	public void visit(ActPar_cond actPar_cond) {
+	    actPar_cond.struct = actPar_cond.getExprCond().struct;
+	}
+	
+	@Override
+	public void visit(FactorSub_call factorSub_call) {
+	    Obj obj = factorSub_call.getDesignator().obj;
+	    checkCall(obj, factorSub_call.getActParList(), factorSub_call);
+	    factorSub_call.struct = (obj.getKind() == Obj.Meth) ? obj.getType() : Tab.noType;
+	}
+
+	@Override
+	public void visit(DesignatorStatement_call designatorStatement_call) {
+	    Obj obj = designatorStatement_call.getDesignator().obj;
+	    checkCall(obj, designatorStatement_call.getActParList(), designatorStatement_call);
+	}
 }
 
 

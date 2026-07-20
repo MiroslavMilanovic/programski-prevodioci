@@ -93,14 +93,13 @@ nonterminal CaseStatement CaseStatement;
 nonterminal RelOp RelOp;
 nonterminal AssignOp AssignOp;
 nonterminal ActParList ActParList;
-nonterminal ActPar ActPar;
 nonterminal ActParMore ActParMore;
 nonterminal AddOp AddOp;
 nonterminal MulOp MulOp;
 nonterminal Unary Unary;
 nonterminal ProgramName ProgramName;
 nonterminal EnumName EnumName;
-nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName;
 
 precedence left ELSE;

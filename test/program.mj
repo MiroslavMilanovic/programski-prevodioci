@@ -20,16 +20,23 @@ enum Boja { CRVENA, ZELENA, PLAVA = 5, LJUBICASTA }
 		x = 10;
 		y = 1;
 		y++;
+		c = 'a';
 		pom = (x + y) * 2;
 		rezultat = pom / 2 - x % 3;
 		niz = new int[x + 1];
-		if(ok)x = 1;
+		niz[0] = 5;
+		x = niz[0];
+		x = niz.length;
+		x = Boja.PLAVA;
+		if (ok) x = 1;
 		if (x > 0 && y < 10 || ok) {}
 		x = ok ? 1 : 2;
 		y = 1 + (ok ? 2 : 3);
-		x = niz.length;
-		x = niz[0]; 
-		niz[0] = 5;
-		x = Boja.CRVENAq;
+		read(x);
+		print(x);
+		print(x, 5);
+		print(ok ? 1 : 2);
+		rezultat = sabiranje(3, 4);
+		sabiranje(1, 2);
 	}
 }
