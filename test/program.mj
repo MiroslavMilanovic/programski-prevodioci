@@ -1,92 +1,105 @@
-program VelikiTest
+program VelikiTestBezSkokova
 
-const int minVrednost = 0, maxVrednost = 100;
-const char inicijal = 'V';
-const bool debug = true;
+const int n = 5;
+const char slovoA = 'A';
+const bool tacno = true;
 
-int brojac, suma;
+int suma, brojac, x, y, i;
 int niz[];
 char slovo;
+bool zastavica;
 
-enum Status { NEAKTIVAN, AKTIVAN, PAUZIRAN = 5, ZAVRSEN }
+enum Dan { PONEDELJAK, UTORAK, SREDA = 10, CETVRTAK, PETAK }
 
 {
-	int kvadrat(int broj)
-	{
-		return broj * broj;
+	int kvadrat(int a) {
+		return a * a;
 	}
 
-	int zbir(int a, int b, int c)
-	{
+	int zbir3(int a, int b, int c) {
 		return a + b + c;
 	}
 
-	void obradiNiz(int velicina)
-	int i, privremeno;
-	{
-		niz = new int[velicina];
-		for (i = 0; i < velicina; i++) {
-			niz[i] = kvadrat(i);
-			if (niz[i] > 50) {
-				privremeno = niz[i];
-			}
-		}
+	void udvostruciPrvi(int arr[]) {
+		arr[0] = arr[0] + arr[0];
 	}
 
-	void main() int x, y, rezultat; char c; bool uslov; Status trenutniStatus;
+	void main()
+		int tmp[], rez, dan;
 	{
-		x = 5;
-		y = -x;
+		i = 99;
+		print(i);
+
+		suma = 0;
+		niz = new int[n];
+
+		niz[0] = 1;
+		niz[1] = 2;
+		niz[2] = 3;
+		niz[3] = 4;
+		niz[4] = 5;
+
+		suma = niz[0] + niz[1] + niz[2] + niz[3] + niz[4];
+		print(suma);
+		print(suma, 5);
+
+		x = 10;
+		y = 3;
+		print(x + y);
+		print(x - y);
+		print(x * y);
+		print(x / y);
+		print(x % y);
+		print(-x);
+
 		brojac = 0;
-		suma = zbir(1, 2, 3);
+		brojac++;
+		brojac++;
+		brojac--;
+		print(brojac);
 
-		c = inicijal;
-		slovo = 'A';
+		niz[2]++;
+		print(niz[2]);
+		niz[2]--;
+		print(niz[2]);
 
-		uslov = x > 0 && y < 0 || debug;
+		rez = kvadrat(7);
+		print(rez);
 
-		if (uslov) {
-			brojac = brojac + 1;
-		} else {
-			brojac = brojac - 1;
-		}
+		rez = zbir3(1, 2, 3);
+		print(rez);
 
-		obradiNiz(10);
+		rez = kvadrat(zbir3(1, 1, 1));
+		print(rez);
 
-		rezultat = x > minVrednost ? kvadrat(x) : 0;
+		udvostruciPrvi(niz);
+		print(niz[0]);
 
-		for (brojac = 0; brojac < maxVrednost; brojac++) {
-			if (brojac == 50) break;
-			if (brojac % 2 == 0) continue;
-			suma = suma + brojac;
-		}
+		slovo = slovoA;
+		print(slovo);
 
-		switch (x) {
-			case 1:
-				y = 1;
-				break;
-			case 5:
-				y = 5;
-				rezultat = zbir(y, y, y);
-				break;
-			case 10:
-				y = 10;
-				break;
-		}
+		zastavica = tacno;
+		print(zastavica);
+
+		tmp = new int[3];
+		tmp[0] = kvadrat(2);
+		tmp[1] = kvadrat(3);
+		tmp[2] = tmp[0] + tmp[1];
+		print(tmp[2]);
+
+		print(niz.length);
+		print(tmp.length);
+
+		dan = Dan.SREDA;
+		print(dan);
+
+		dan = Dan.PETAK;
+		print(dan);
 
 		read(x);
 		print(x);
-		print(rezultat, 5);
-		print(uslov ? 1 : 0);
 
-		niz[0] = kvadrat(2);
-		x = niz.length;
-
-		trenutniStatus = Status.AKTIVAN;
-		rezultat = kvadrat(x) + zbir(1, 2, 3) * 2 - (x % 3);
-
-		uslov = debug ? true : false;
-
-		rezultat = zbir(x, y);
+		read(y);
+		print(y);
 	}
 }

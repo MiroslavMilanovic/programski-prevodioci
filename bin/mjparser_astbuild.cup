@@ -67,14 +67,12 @@ nonterminal VarList VarList;
 nonterminal EnumList EnumList;
 nonterminal ConstAssign ConstAssign;
 nonterminal ConstAssignMore ConstAssignMore;
-nonterminal Type Type;
 nonterminal Value Value;
 nonterminal VarAssign VarAssign;
 nonterminal VarAssignMore VarAssignMore;
 nonterminal EnumElem EnumElem;
 nonterminal EnumElemNext EnumElemNext;
 nonterminal MetodDecl MetodDecl;
-nonterminal MetodRetName MetodRetName;
 nonterminal FormParList FormParList;
 nonterminal VarListRec VarListRec;
 nonterminal StatementList StatementList;
@@ -101,7 +99,8 @@ nonterminal ProgramName ProgramName;
 nonterminal EnumName EnumName;
 nonterminal SwitchOpen SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
 
 precedence left ELSE;
 

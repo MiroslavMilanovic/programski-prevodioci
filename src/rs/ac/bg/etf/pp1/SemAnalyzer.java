@@ -27,6 +27,7 @@ public class SemAnalyzer extends VisitorAdaptor {
 	private Obj currentMethod;
 	private int forCount = 0;
 	private int switchCount = 0;
+	int nVars;
 
 
 	/* LOG MESSAGES */
@@ -54,6 +55,7 @@ public class SemAnalyzer extends VisitorAdaptor {
 	/*PROG VISITS*/
 	@Override
 	public void visit(Program program) {
+		nVars = Tab.currentScope().getnVars();
 		Tab.chainLocalSymbols(currentProg);
 		Tab.closeScope();
 		
@@ -175,14 +177,14 @@ public class SemAnalyzer extends VisitorAdaptor {
 		Obj typeObj = Tab.find(type.getI1());
 		if (typeObj == Tab.noObj) {
 			report_error("nepostojeci tip podatka:" + type.getI1(), type);
-			currentType = Tab.noType;
+			type.struct = currentType = Tab.noType;
 		}
 		else if(typeObj.getKind() != Obj.Type) {
 			report_error("neadekvatan tip podatka" + type.getI1(), type);
-			currentType = Tab.noType;
+			type.struct = currentType = Tab.noType;
 		}
 		else 
-			currentType = typeObj.getType();
+			type.struct = currentType = typeObj.getType();
 	}
 	
 	/*METOD DECLARATION*/
@@ -194,7 +196,7 @@ public class SemAnalyzer extends VisitorAdaptor {
 		if(metodRetName_void.getI1().equals("main")) {
 			mainHappened = true;
 		}
-		currentMethod = Tab.insert(Obj.Meth, metodRetName_void.getI1(), Tab.noType);
+		metodRetName_void.obj = currentMethod = Tab.insert(Obj.Meth, metodRetName_void.getI1(), Tab.noType);
 		Tab.openScope();
 	}
 
@@ -203,7 +205,7 @@ public class SemAnalyzer extends VisitorAdaptor {
 		if (Tab.currentScope.findSymbol(metodRetName_return.getI2()) != null) {
 			report_error("visestruka definicija metode " + metodRetName_return.getI2(), metodRetName_return);
 		}
-		currentMethod = Tab.insert(Obj.Meth, metodRetName_return.getI2(), currentType);
+		metodRetName_return.obj = currentMethod = Tab.insert(Obj.Meth, metodRetName_return.getI2(), currentType);
 		Tab.openScope();
 	}
 	
@@ -213,6 +215,7 @@ public class SemAnalyzer extends VisitorAdaptor {
 		Tab.closeScope();
 		currentMethod = null;
 	}
+	
 	/*FORMAL PARAMETERS DECLARATION*/
 	@Override
 	public void visit(FormPar_normal formPar_normal) {
@@ -614,16 +617,14 @@ public class SemAnalyzer extends VisitorAdaptor {
 	            more = comma.getActParMore();
 	        }
 	    }
-	    java.util.List<Obj> formals = new java.util.ArrayList<Obj>();
-	    for (Obj local : methodObj.getLocalSymbols()) {
-	        if (local.getFpPos() != 0) formals.add(local);
-	    }
-	    if (actual.size() != formals.size()) {
+	    java.util.List<Obj> allLocals = new java.util.ArrayList<Obj>(methodObj.getLocalSymbols());
+	    int paramCount = methodObj.getLevel();
+	    if (actual.size() != paramCount) {
 	        report_error("Broj argumenata se ne poklapa sa brojem formalnih parametara", info);
 	        return;
 	    }
 	    for (int i = 0; i < actual.size(); i++) {
-	        if (!actual.get(i).assignableTo(formals.get(i).getType())) {
+	        if (!actual.get(i).assignableTo(allLocals.get(i).getType())) {
 	            report_error("Tip argumenta " + (i + 1) + " nije kompatibilan sa formalnim parametrom", info);
 	        }
 	    }
