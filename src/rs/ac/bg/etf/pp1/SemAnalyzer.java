@@ -25,6 +25,9 @@ public class SemAnalyzer extends VisitorAdaptor {
 	private Set<Integer> usedEnumValues = new HashSet<Integer>();
 	private boolean mainHappened;
 	private Obj currentMethod;
+	private int forCount = 0;
+	private int switchCount = 0;
+
 
 	/* LOG MESSAGES */
 	public void report_error(String message, SyntaxNode info) {
@@ -647,6 +650,64 @@ public class SemAnalyzer extends VisitorAdaptor {
 	public void visit(DesignatorStatement_call designatorStatement_call) {
 	    Obj obj = designatorStatement_call.getDesignator().obj;
 	    checkCall(obj, designatorStatement_call.getActParList(), designatorStatement_call);
+	}
+	
+	/*BREAK I CONTINUE*/
+	@Override
+	public void visit(ForCondition_yes forCondition_yes) {
+	    forCount++;
+	}
+	@Override
+	public void visit(ForCondition_no forCondition_no) {
+	    forCount++;
+	}
+
+	@Override
+	public void visit(SingleStatement_for singleStatement_for) {
+	    forCount--;
+	}
+
+	@Override
+	public void visit(SwitchOpen switchOpen) {
+	    switchCount++;
+	}
+
+	@Override
+	public void visit(SingleStatement_switch singleStatement_switch) {
+	    switchCount--;
+	    if (!singleStatement_switch.getExpression().struct.equals(Tab.intType)) {
+	        report_error("Izraz u switch mora biti tipa int", singleStatement_switch);
+	    }
+	    java.util.Set<Integer> values = new java.util.HashSet<Integer>();
+	    CaseStatementList list = singleStatement_switch.getCaseStatementList();
+	    checkCaseValue(list.getCaseStatement(), values);
+	    CaseStatementMore more = list.getCaseStatementMore();
+	    while (more instanceof CaseStatementMore_rec) {
+	        CaseStatementMore_rec rec = (CaseStatementMore_rec) more;
+	        checkCaseValue(rec.getCaseStatement(), values);
+	        more = rec.getCaseStatementMore();
+	    }
+	}
+
+	private void checkCaseValue(CaseStatement caseStatement, java.util.Set<Integer> values) {
+	    int value = caseStatement.getN1();
+	    if (!values.add(value)) {
+	        report_error("Duplirana vrednost case grane: " + value, caseStatement);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_break singleStatement_break) {
+	    if (forCount == 0 && switchCount == 0) {
+	        report_error("break se moze koristiti samo unutar for petlje ili switch-a", singleStatement_break);
+	    }
+	}
+
+	@Override
+	public void visit(SingleStatement_continue singleStatement_continue) {
+	    if (forCount == 0) {
+	        report_error("continue se moze koristiti samo unutar for petlje", singleStatement_continue);
+	    }
 	}
 }
 

@@ -99,6 +99,7 @@ nonterminal MulOp MulOp;
 nonterminal Unary Unary;
 nonterminal ProgramName ProgramName;
 nonterminal EnumName EnumName;
+nonterminal SwitchOpen SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName;
 
@@ -229,7 +230,7 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement:D1 SEMI {: RESULT=n
 					|
 					(SingleStatement_print2_cond) PRINT LPAREN ExprCond:E1 COMMA NUMBER:N2 RPAREN SEMI {: RESULT=new SingleStatement_print2_cond(E1, N2); RESULT.setLine(E1left); :}
 					|
-					(SingleStatement_switch) SWITCH LPAREN Expression:E1 RPAREN LBRACE CaseStatementList:C2 RBRACE {: RESULT=new SingleStatement_switch(E1, C2); RESULT.setLine(E1left); :}
+					(SingleStatement_switch) SWITCH LPAREN Expression:E1 RPAREN SwitchOpen:S2 LBRACE CaseStatementList:C3 RBRACE {: RESULT=new SingleStatement_switch(E1, S2, C3); RESULT.setLine(E1left); :}
 					|
 					(SingleStatement_for) FOR LPAREN ForDesignatorStatement:F1 SEMI ForCondition:F2 SEMI ForDesignatorStatement:F3 RPAREN Statement:S4 {: RESULT=new SingleStatement_for(F1, F2, F3, S4); RESULT.setLine(F1left); :} 
 					;
@@ -241,9 +242,11 @@ ElseStatement ::=   (ElseStatement_yes) ELSE Statement:S1 {: RESULT=new ElseStat
 					(ElseStatement_no) {: RESULT=new ElseStatement_no(); :}
 					;
 			
+SwitchOpen ::= (SwitchOpen) {: RESULT=new SwitchOpen(); :};
+
 CaseStatementList ::= (CaseStatementList) CaseStatement:C1 CaseStatementMore:C2 {: RESULT=new CaseStatementList(C1, C2); RESULT.setLine(C1left); :};
 
-CaseStatement ::= (CaseStatement) CASE NUMBER:N1 COLON Statement:S2 {: RESULT=new CaseStatement(N1, S2); RESULT.setLine(N1left); :};
+CaseStatement ::= (CaseStatement) CASE NUMBER:N1 COLON StatementList:S2 {: RESULT=new CaseStatement(N1, S2); RESULT.setLine(N1left); :};
 CaseStatementMore ::= 	(CaseStatementMore_rec) CaseStatement:C1 CaseStatementMore:C2 {: RESULT=new CaseStatementMore_rec(C1, C2); RESULT.setLine(C1left); :}
 						|
 						(CaseStatementMore_e) {: RESULT=new CaseStatementMore_e(); :}

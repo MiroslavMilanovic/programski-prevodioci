@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 13:41:8
+// 20/6/2026 14:4:56
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -8,11 +8,14 @@ package rs.ac.bg.etf.pp1.ast;
 public class SingleStatement_switch extends SingleStatement {
 
     private Expression Expression;
+    private SwitchOpen SwitchOpen;
     private CaseStatementList CaseStatementList;
 
-    public SingleStatement_switch (Expression Expression, CaseStatementList CaseStatementList) {
+    public SingleStatement_switch (Expression Expression, SwitchOpen SwitchOpen, CaseStatementList CaseStatementList) {
         this.Expression=Expression;
         if(Expression!=null) Expression.setParent(this);
+        this.SwitchOpen=SwitchOpen;
+        if(SwitchOpen!=null) SwitchOpen.setParent(this);
         this.CaseStatementList=CaseStatementList;
         if(CaseStatementList!=null) CaseStatementList.setParent(this);
     }
@@ -23,6 +26,14 @@ public class SingleStatement_switch extends SingleStatement {
 
     public void setExpression(Expression Expression) {
         this.Expression=Expression;
+    }
+
+    public SwitchOpen getSwitchOpen() {
+        return SwitchOpen;
+    }
+
+    public void setSwitchOpen(SwitchOpen SwitchOpen) {
+        this.SwitchOpen=SwitchOpen;
     }
 
     public CaseStatementList getCaseStatementList() {
@@ -39,17 +50,20 @@ public class SingleStatement_switch extends SingleStatement {
 
     public void childrenAccept(Visitor visitor) {
         if(Expression!=null) Expression.accept(visitor);
+        if(SwitchOpen!=null) SwitchOpen.accept(visitor);
         if(CaseStatementList!=null) CaseStatementList.accept(visitor);
     }
 
     public void traverseTopDown(Visitor visitor) {
         accept(visitor);
         if(Expression!=null) Expression.traverseTopDown(visitor);
+        if(SwitchOpen!=null) SwitchOpen.traverseTopDown(visitor);
         if(CaseStatementList!=null) CaseStatementList.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
         if(Expression!=null) Expression.traverseBottomUp(visitor);
+        if(SwitchOpen!=null) SwitchOpen.traverseBottomUp(visitor);
         if(CaseStatementList!=null) CaseStatementList.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -61,6 +75,12 @@ public class SingleStatement_switch extends SingleStatement {
 
         if(Expression!=null)
             buffer.append(Expression.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        if(SwitchOpen!=null)
+            buffer.append(SwitchOpen.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

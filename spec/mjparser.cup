@@ -64,7 +64,7 @@ nonterminal VarAssign, VarAssignMore, EnumElem, EnumElemNext, MetodDecl, MetodRe
 nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, DesignatorStatement;
 nonterminal ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
 nonterminal RelOp, AssignOp, ActParList, ActParMore;
-nonterminal AddOp, MulOp, Unary, ProgramName, EnumName;
+nonterminal AddOp, MulOp, Unary, ProgramName, EnumName, SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName;
 
@@ -195,7 +195,7 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement SEMI
 					|
 					(SingleStatement_print2_cond) PRINT LPAREN ExprCond COMMA NUMBER RPAREN SEMI
 					|
-					(SingleStatement_switch) SWITCH LPAREN Expression RPAREN LBRACE CaseStatementList RBRACE
+					(SingleStatement_switch) SWITCH LPAREN Expression RPAREN SwitchOpen LBRACE CaseStatementList RBRACE
 					|
 					(SingleStatement_for) FOR LPAREN ForDesignatorStatement SEMI ForCondition SEMI ForDesignatorStatement RPAREN Statement 
 					;
@@ -207,9 +207,11 @@ ElseStatement ::=   (ElseStatement_yes) ELSE Statement
 					(ElseStatement_no)
 					;
 			
+SwitchOpen ::= (SwitchOpen);
+
 CaseStatementList ::= (CaseStatementList) CaseStatement CaseStatementMore;
 
-CaseStatement ::= (CaseStatement) CASE NUMBER COLON Statement;
+CaseStatement ::= (CaseStatement) CASE NUMBER COLON StatementList;
 CaseStatementMore ::= 	(CaseStatementMore_rec) CaseStatement CaseStatementMore
 						|
 						(CaseStatementMore_e)

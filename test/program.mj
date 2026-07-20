@@ -1,42 +1,92 @@
-program Test
+program VelikiTest
 
-const int a = 5, b = 2;
-const char znak = 'x';
-const bool ok = true;
+const int minVrednost = 0, maxVrednost = 100;
+const char inicijal = 'V';
+const bool debug = true;
 
-int x, y;
+int brojac, suma;
 int niz[];
+char slovo;
 
-enum Boja { CRVENA, ZELENA, PLAVA = 5, LJUBICASTA }
+enum Status { NEAKTIVAN, AKTIVAN, PAUZIRAN = 5, ZAVRSEN }
 
 {
-	int sabiranje(int p, int q)
+	int kvadrat(int broj)
 	{
-		return p + q;
+		return broj * broj;
 	}
 
-	void main() int rezultat, pom; char c;
+	int zbir(int a, int b, int c)
 	{
-		x = 10;
-		y = 1;
-		y++;
-		c = 'a';
-		pom = (x + y) * 2;
-		rezultat = pom / 2 - x % 3;
-		niz = new int[x + 1];
-		niz[0] = 5;
-		x = niz[0];
-		x = niz.length;
-		x = Boja.PLAVA;
-		if (ok) x = 1;
-		if (x > 0 && y < 10 || ok) {}
-		x = ok ? 1 : 2;
-		y = 1 + (ok ? 2 : 3);
+		return a + b + c;
+	}
+
+	void obradiNiz(int velicina)
+	int i, privremeno;
+	{
+		niz = new int[velicina];
+		for (i = 0; i < velicina; i++) {
+			niz[i] = kvadrat(i);
+			if (niz[i] > 50) {
+				privremeno = niz[i];
+			}
+		}
+	}
+
+	void main() int x, y, rezultat; char c; bool uslov; Status trenutniStatus;
+	{
+		x = 5;
+		y = -x;
+		brojac = 0;
+		suma = zbir(1, 2, 3);
+
+		c = inicijal;
+		slovo = 'A';
+
+		uslov = x > 0 && y < 0 || debug;
+
+		if (uslov) {
+			brojac = brojac + 1;
+		} else {
+			brojac = brojac - 1;
+		}
+
+		obradiNiz(10);
+
+		rezultat = x > minVrednost ? kvadrat(x) : 0;
+
+		for (brojac = 0; brojac < maxVrednost; brojac++) {
+			if (brojac == 50) break;
+			if (brojac % 2 == 0) continue;
+			suma = suma + brojac;
+		}
+
+		switch (x) {
+			case 1:
+				y = 1;
+				break;
+			case 5:
+				y = 5;
+				rezultat = zbir(y, y, y);
+				break;
+			case 10:
+				y = 10;
+				break;
+		}
+
 		read(x);
 		print(x);
-		print(x, 5);
-		print(ok ? 1 : 2);
-		rezultat = sabiranje(3, 4);
-		sabiranje(1, 2);
+		print(rezultat, 5);
+		print(uslov ? 1 : 0);
+
+		niz[0] = kvadrat(2);
+		x = niz.length;
+
+		trenutniStatus = Status.AKTIVAN;
+		rezultat = kvadrat(x) + zbir(1, 2, 3) * 2 - (x % 3);
+
+		uslov = debug ? true : false;
+
+		rezultat = zbir(x, y);
 	}
 }

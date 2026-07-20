@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 13:41:8
+// 20/6/2026 14:4:56
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -111,6 +111,7 @@ public interface Visitor {
     public void visit(CaseStatementMore_rec CaseStatementMore_rec);
     public void visit(CaseStatement CaseStatement);
     public void visit(CaseStatementList CaseStatementList);
+    public void visit(SwitchOpen SwitchOpen);
     public void visit(ElseStatement_no ElseStatement_no);
     public void visit(ElseStatement_yes ElseStatement_yes);
     public void visit(Statements Statements);
