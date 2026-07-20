@@ -64,9 +64,9 @@ nonterminal VarAssign, VarAssignMore, EnumElem, EnumElemNext, MetodDecl, MetodRe
 nonterminal FormParMore, FormPar, Statement, SingleStatement, Statements, ElseStatement, DesignatorStatement;
 nonterminal ForDesignatorStatement, ForCondition, CaseStatementList, CaseStatementMore, CaseStatement;
 nonterminal RelOp, AssignOp, ActParList, ActPar, ActParMore;
-nonterminal AddOp, MulOp, Unary, DesignatorName, ProgramName, EnumName;
+nonterminal AddOp, MulOp, Unary, ProgramName, EnumName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName;
 
 precedence left ELSE;
 

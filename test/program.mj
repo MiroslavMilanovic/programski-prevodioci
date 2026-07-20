@@ -27,5 +27,9 @@ enum Boja { CRVENA, ZELENA, PLAVA = 5, LJUBICASTA }
 		if (x > 0 && y < 10 || ok) {}
 		x = ok ? 1 : 2;
 		y = 1 + (ok ? 2 : 3);
+		x = niz.length;
+		x = niz[0]; 
+		niz[0] = 5;
+		x = Boja.CRVENAq;
 	}
 }

@@ -453,6 +453,81 @@ public class SemAnalyzer extends VisitorAdaptor {
 	    }
 	    factorSub_new_arr_cond.struct = new Struct(Struct.Array, currentType);
 	}
+	
+	/*IZRAZI SA NIZOVIMA I LENGTH*/
+	@Override
+	public void visit(DesignatorName designatorName) {
+	    Obj obj = Tab.find(designatorName.getI1());
+	    if (obj == Tab.noObj) {
+	        report_error("nepostojece ime: " + designatorName.getI1(), designatorName);
+	    }
+	    designatorName.obj = obj;
+	}
+	@Override
+	public void visit(Designator_len designator_len) {
+	    Obj baseObj = designator_len.getDesignatorName().obj;
+	    if (baseObj.getType().getKind() != Struct.Array) {
+	        report_error("'.length' se moze koristiti samo nad nizom", designator_len);
+	        designator_len.obj = new Obj(Obj.Con, "len", Tab.noType);
+	    } else {
+	        designator_len.obj = new Obj(Obj.Con, "len", Tab.intType);
+	    }
+	}
+	@Override
+	public void visit(Designator_arr_index designator_arr_index) {
+	    Obj baseObj = designator_arr_index.getDesignatorName().obj;
+	    if (baseObj.getType().getKind() != Struct.Array) {
+	        report_error("Designator mora biti niz da bi se indeksirao", designator_arr_index);
+	        designator_arr_index.obj = new Obj(Obj.Elem, "elem", Tab.noType);
+	    }
+	    else if (!designator_arr_index.getExpression().struct.equals(Tab.intType)) {
+	        report_error("Indeks niza mora biti tipa int", designator_arr_index);
+	        designator_arr_index.obj = new Obj(Obj.Elem, "elem", Tab.noType);
+	    }
+	    else {
+	        designator_arr_index.obj = new Obj(Obj.Elem, "elem", baseObj.getType().getElemType());
+	    }
+	}
+
+	@Override
+	public void visit(Designator_arr_index_cond designator_arr_index_cond) {
+	    Obj baseObj = designator_arr_index_cond.getDesignatorName().obj;
+	    if (baseObj.getType().getKind() != Struct.Array) {
+	        report_error("Designator mora biti niz da bi se indeksirao", designator_arr_index_cond);
+	        designator_arr_index_cond.obj = new Obj(Obj.Elem, "elem", Tab.noType);
+	    }
+	    else if (!designator_arr_index_cond.getExprCond().struct.equals(Tab.intType)) {
+	        report_error("Indeks niza mora biti tipa int", designator_arr_index_cond);
+	        designator_arr_index_cond.obj = new Obj(Obj.Elem, "elem", Tab.noType);
+	    }
+	    else {
+	        designator_arr_index_cond.obj = new Obj(Obj.Elem, "elem", baseObj.getType().getElemType());
+	    }
+	}
+	
+	/*IZRAZI SA ENUM*/
+	@Override
+	public void visit(Designator_ident designator_ident) {
+	    Obj baseObj = designator_ident.getDesignatorName().obj;
+	    if (baseObj.getKind() != Obj.Type || baseObj.getType().getKind() != Struct.Enum) {
+	        report_error("Designator mora biti nabrajanje za pristup preko tacke", designator_ident);
+	        designator_ident.obj = new Obj(Obj.Con, "ident", Tab.noType);
+	        return;
+	    }
+	    Obj found = null;
+	    for (Obj member : baseObj.getType().getMembers()) {
+	        if (member.getName().equals(designator_ident.getI2())) {
+	            found = member;
+	            break;
+	        }
+	    }
+	    if (found == null) {
+	        report_error("Konstanta " + designator_ident.getI2() + " ne postoji u nabrajanju " + baseObj.getName(), designator_ident);
+	        designator_ident.obj = new Obj(Obj.Con, "ident", Tab.noType);
+	    } else {
+	        designator_ident.obj = found;
+	    }
+	}
 }
 
 
