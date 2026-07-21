@@ -710,6 +710,44 @@ public class SemAnalyzer extends VisitorAdaptor {
 	        report_error("continue se moze koristiti samo unutar for petlje", singleStatement_continue);
 	    }
 	}
+	
+	//MAP
+	private int mapCount = 0;
+	@Override
+	public void visit(Designator_map designatorMap) {
+	    Obj arr1 = designatorMap.getDesignatorName().obj; // niz1
+	    Obj identObj = designatorMap.getDesignatorName1().obj; // i
+	    Struct exprType = designatorMap.getExpression().struct;
+
+	    if (arr1.getType().getKind() != Struct.Array
+	            || !(arr1.getType().getElemType().equals(Tab.intType)
+	              || arr1.getType().getElemType().equals(Tab.find("char").getType())
+	              || arr1.getType().getElemType().equals(boolType))) {
+	        report_error("Designator u map() mora oznacavati jednodimenzionalni niz ugradjenog tipa", designatorMap);
+	        designatorMap.obj = Tab.noObj;
+	        return;
+	    }
+
+	    Struct arrElemType = arr1.getType().getElemType();
+	    if (identObj == Tab.noObj || identObj.getKind() != Obj.Var || !identObj.getType().equals(arrElemType)) {
+	        report_error("ident u map() mora biti promenljiva istog tipa kao elementi niza", designatorMap);
+	        designatorMap.obj = Tab.noObj;
+	        return;
+	    }
+
+	    designatorMap.obj = new Obj(Obj.Con, "map", new Struct(Struct.Array, exprType));
+	}
+
+	@Override
+	public void visit(MapStart mapStart) {
+	    mapStart.obj = Tab.insert(Obj.Var, "$mapI" + mapCount, Tab.intType);
+	}
+
+	@Override
+	public void visit(MapExprStart mapExprStart) {
+	    mapExprStart.obj = Tab.insert(Obj.Var, "$mapArr" + mapCount, new Struct(Struct.Array, Tab.intType));
+	    mapCount++;
+	}
 }
 
 

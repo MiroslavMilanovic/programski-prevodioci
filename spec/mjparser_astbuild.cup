@@ -55,6 +55,7 @@ scan with {:
 terminal PROG, LBRACE, RBRACE, CONST, SEMI, ASSIGN, COMMA, LBRACKET, RBRACKET, ENUM, LPAREN, RPAREN, VOID, IF, BREAK, CONTINUE;
 terminal RETURN, READ, PRINT, SWITCH, CASE, FOR, ELSE, COLON, OR, AND, INC, DEC, QMARK, MINUS, NEW, LENGTH, DOT, MUL, DIV, REM;
 terminal EQUAL, NOTEQUAL, GREATER, GREATEREQUAL, LESS, LESSEQUAL, PLUS;
+terminal MAP, DARROW;
 terminal String IDENT;
 terminal Integer NUMBER, BOOL;
 terminal Character CHARACTER;
@@ -99,7 +100,7 @@ nonterminal ProgramName ProgramName;
 nonterminal EnumName EnumName;
 nonterminal SwitchOpen SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName, MapStart, MapExprStart;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
 nonterminal Else Else;
 nonterminal TernaryElse TernaryElse;
@@ -235,7 +236,8 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement:D1 SEMI {: RESULT=n
 					|
 					(SingleStatement_switch) SWITCH LPAREN Expression:E1 RPAREN SwitchOpen:S2 LBRACE CaseStatementList:C3 RBRACE {: RESULT=new SingleStatement_switch(E1, S2, C3); RESULT.setLine(E1left); :}
 					|
-					(SingleStatement_for) FOR LPAREN ForDesignatorStatement:F1 SEMI ForConditionStart:F2 ForCondition:F3 SEMI ForDesignatorStatement:F4 RPAREN ForBodyStart:F5 Statement:S6 {: RESULT=new SingleStatement_for(F1, F2, F3, F4, F5, S6); RESULT.setLine(F1left); :};
+					(SingleStatement_for) FOR LPAREN ForDesignatorStatement:F1 SEMI ForConditionStart:F2 ForCondition:F3 SEMI ForDesignatorStatement:F4 RPAREN ForBodyStart:F5 Statement:S6 {: RESULT=new SingleStatement_for(F1, F2, F3, F4, F5, S6); RESULT.setLine(F1left); :}
+					;
 
 ForConditionStart ::= (ForConditionStart) {: RESULT=new ForConditionStart(); :};
 ForBodyStart ::= (ForBodyStart) {: RESULT=new ForBodyStart(); :}; 
@@ -371,8 +373,13 @@ Designator ::= 	(Designator_var) IDENT:I1 {: RESULT=new Designator_var(I1); RESU
 				(Designator_arr_index) DesignatorName:D1 LBRACKET Expression:E2 RBRACKET DesignatorIndexMore:D3 {: RESULT=new Designator_arr_index(D1, E2, D3); RESULT.setLine(D1left); :}
 				|
 				(Designator_arr_index_cond) DesignatorName:D1 LBRACKET ExprCond:E2 RBRACKET DesignatorIndexMore:D3 {: RESULT=new Designator_arr_index_cond(D1, E2, D3); RESULT.setLine(D1left); :}
+				|
+				(Designator_map) DesignatorName:D1 DOT MAP LPAREN MapStart:M2 DesignatorName:D3 DARROW MapExprStart:M4 Expression:E5 RPAREN {: RESULT=new Designator_map(D1, M2, D3, M4, E5); RESULT.setLine(D1left); :}
 				;
-				
+		
+MapStart ::= (MapStart) {: RESULT=new MapStart(); :};
+MapExprStart ::= (MapExprStart) {: RESULT=new MapExprStart(); :};
+		
 DesignatorName ::= (DesignatorName) IDENT:I1 {: RESULT=new DesignatorName(I1); RESULT.setLine(I1left); :};
 
 DesignatorIndexMore ::= (DesignatorIndexMore_index) LBRACKET Expression:E1 RBRACKET DesignatorIndexMore:D2 {: RESULT=new DesignatorIndexMore_index(E1, D2); RESULT.setLine(E1left); :}

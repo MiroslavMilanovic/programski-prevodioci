@@ -77,7 +77,8 @@ public class CodeGenerator extends VisitorAdaptor {
 	
 	@Override
 	public void visit(FactorSub_var factorSub_var) {
-	    if (!(factorSub_var.getDesignator() instanceof Designator_len)) {
+	    if (!(factorSub_var.getDesignator() instanceof Designator_len)
+	            && !(factorSub_var.getDesignator() instanceof Designator_map)) {
 	        Code.load(factorSub_var.getDesignator().obj);
 	    }
 	}
@@ -267,8 +268,7 @@ public class CodeGenerator extends VisitorAdaptor {
 	@Override
 	public void visit(Condition condition) {
 		Code.putJump(0);
-		skipThen.push(Code.pc - 2); //netacni
-		//tacni
+		skipThen.push(Code.pc - 2); 
 		while(!skipCondition.isEmpty())
 			Code.fixup(skipCondition.pop());
 	}
@@ -390,4 +390,75 @@ public class CodeGenerator extends VisitorAdaptor {
 	public void visit(SingleStatement_continue singleStatement_continue) {
 	    Code.putJump(forUpdateAddr.peek());
 	}
+	
+	
+	//MAP PETLJA
+	private int mapSkipAddr;
+	private int mapExprAddr;
+	
+	@Override
+	public void visit(MapStart mapStart) {
+	    Code.put(Code.pop);
+	    Code.putJump(0);
+	    mapSkipAddr = Code.pc - 2;
+	}
+	
+	@Override
+	public void visit(MapExprStart mapExprStart) {
+	    mapExprAddr = Code.pc;
+	}
+	
+	@Override
+	public void visit(Designator_map designatorMap) {
+	    Obj arr1 = designatorMap.getDesignatorName().obj;
+	    Obj identObj = designatorMap.getDesignatorName1().obj;
+	    Obj counterObj = designatorMap.getMapStart().obj;
+	    Obj arrResultObj = designatorMap.getMapExprStart().obj;
+
+	    boolean srcIsChar = arr1.getType().getElemType().equals(Tab.charType);
+	    boolean dstIsChar = designatorMap.getExpression().struct.equals(Tab.charType);
+
+	    Code.put(dstIsChar ? Code.bastore : Code.astore);
+
+	    Code.load(counterObj);
+	    Code.loadConst(1);
+	    Code.put(Code.add);
+	    Code.store(counterObj);
+
+	    Code.load(counterObj);
+	    Code.load(arr1);
+	    Code.put(Code.arraylength);
+	    Code.putFalseJump(Code.lt, 0);
+	    int doneAddr = Code.pc - 2;
+
+	    Code.putJump(0);
+	    int continueAddr = Code.pc - 2;
+
+	    Code.fixup(mapSkipAddr);
+
+	    Code.load(arr1);
+	    Code.put(Code.arraylength);
+	    Code.put(Code.newarray);
+	    Code.put(dstIsChar ? 0 : 1);
+	    Code.store(arrResultObj);
+
+	    Code.loadConst(0);
+	    Code.store(counterObj);
+
+	    int reloadAddr = Code.pc;
+	    Code.fixup(continueAddr);
+
+	    Code.load(arr1);
+	    Code.load(counterObj);
+	    Code.put(srcIsChar ? Code.baload : Code.aload);
+	    Code.store(identObj);
+
+	    Code.load(arrResultObj);
+	    Code.load(counterObj);
+	    Code.putJump(mapExprAddr);
+
+	    Code.fixup(doneAddr);
+	    Code.load(arrResultObj);
+	}
+	
 }

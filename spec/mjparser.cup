@@ -55,6 +55,7 @@ scan with {:
 terminal PROG, LBRACE, RBRACE, CONST, SEMI, ASSIGN, COMMA, LBRACKET, RBRACKET, ENUM, LPAREN, RPAREN, VOID, IF, BREAK, CONTINUE;
 terminal RETURN, READ, PRINT, SWITCH, CASE, FOR, ELSE, COLON, OR, AND, INC, DEC, QMARK, MINUS, NEW, LENGTH, DOT, MUL, DIV, REM;
 terminal EQUAL, NOTEQUAL, GREATER, GREATEREQUAL, LESS, LESSEQUAL, PLUS;
+terminal MAP, DARROW;
 terminal String IDENT;
 terminal Integer NUMBER, BOOL;
 terminal Character CHARACTER;
@@ -66,7 +67,7 @@ nonterminal ForDesignatorStatement, ForCondition, CaseStatementList, CaseStateme
 nonterminal RelOp, AssignOp, ActParList, ActParMore;
 nonterminal AddOp, MulOp, Unary, ProgramName, EnumName, SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
-nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName, MapStart, MapExprStart;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
 nonterminal Else, TernaryElse, ForConditionStart, ForBodyStart;
 
@@ -199,7 +200,8 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement SEMI
 					|
 					(SingleStatement_switch) SWITCH LPAREN Expression RPAREN SwitchOpen LBRACE CaseStatementList RBRACE
 					|
-					(SingleStatement_for) FOR LPAREN ForDesignatorStatement SEMI ForConditionStart ForCondition SEMI ForDesignatorStatement RPAREN ForBodyStart Statement;
+					(SingleStatement_for) FOR LPAREN ForDesignatorStatement SEMI ForConditionStart ForCondition SEMI ForDesignatorStatement RPAREN ForBodyStart Statement
+					;
 
 ForConditionStart ::= (ForConditionStart);
 ForBodyStart ::= (ForBodyStart); 
@@ -335,8 +337,13 @@ Designator ::= 	(Designator_var) IDENT
 				(Designator_arr_index) DesignatorName LBRACKET Expression RBRACKET DesignatorIndexMore
 				|
 				(Designator_arr_index_cond) DesignatorName LBRACKET ExprCond RBRACKET DesignatorIndexMore
+				|
+				(Designator_map) DesignatorName DOT MAP LPAREN MapStart DesignatorName DARROW MapExprStart Expression RPAREN
 				;
-				
+		
+MapStart ::= (MapStart);
+MapExprStart ::= (MapExprStart);
+		
 DesignatorName ::= (DesignatorName) IDENT;
 
 DesignatorIndexMore ::= (DesignatorIndexMore_index) LBRACKET Expression RBRACKET DesignatorIndexMore

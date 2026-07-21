@@ -55,6 +55,7 @@ import java_cup.runtime.Symbol;
 "length"	{ return new_symbol(sym.LENGTH, yytext()); }
 "switch"	{ return new_symbol(sym.SWITCH, yytext()); }
 "case"		{ return new_symbol(sym.CASE, yytext()); }
+"map"    	{ return new_symbol(sym.MAP, yytext()); }
 
 
 "+" 		{ return new_symbol(sym.PLUS, yytext()); }
@@ -77,6 +78,7 @@ import java_cup.runtime.Symbol;
 "]"			{ return new_symbol(sym.RBRACKET, yytext()); }
 ":"			{ return new_symbol(sym.COLON, yytext()); }
 "?"			{ return new_symbol(sym.QMARK, yytext()); }
+"=>"        { return new_symbol(sym.DARROW, yytext()); }
 	
 "=="		{ return new_symbol(sym.EQUAL, yytext()); }
 "!="		{ return new_symbol(sym.NOTEQUAL, yytext()); }
