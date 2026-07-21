@@ -1,5 +1,7 @@
 package rs.ac.bg.etf.pp1;
 
+import java.util.Stack;
+
 import rs.ac.bg.etf.pp1.ast.*;
 import rs.etf.pp1.mj.runtime.Code;
 import rs.etf.pp1.symboltable.Tab;
@@ -166,19 +168,39 @@ public class CodeGenerator extends VisitorAdaptor {
 	//POZIV I RETURN IZ FUNKCIJE
 	@Override
 	public void visit(FactorSub_call factorSub_call) {
-		int offset =  factorSub_call.getDesignator().obj.getAdr() - Code.pc;
+	    Obj obj = factorSub_call.getDesignator().obj;
+	    String name = obj.getName();
+	    if (name.equals("chr") || name.equals("ord")) {
+	        return; 
+	    }
+	    if (name.equals("len")) {
+	        Code.put(Code.arraylength);
+	        return;
+	    }
+		int offset =  obj.getAdr() - Code.pc;
 		Code.put(Code.call);
 		Code.put2(offset);
 	}
 	
-	@Override
-	public void visit(DesignatorStatement_call designatorStatement_call) {
-		int offset =  designatorStatement_call.getDesignator().obj.getAdr() - Code.pc;
-		Code.put(Code.call);
-		Code.put2(offset);
-		if(!designatorStatement_call.getDesignator().obj.getType().equals(Tab.noType))
-			Code.put(Code.pop);
-	}
+	    @Override
+	    public void visit(DesignatorStatement_call designatorStatement_call) {
+	        Obj obj = designatorStatement_call.getDesignator().obj;
+	        String name = obj.getName();
+	        if (name.equals("chr") || name.equals("ord")) {
+	            Code.put(Code.pop);
+	            return;
+	        }
+	        if (name.equals("len")) {
+	            Code.put(Code.arraylength);
+	            Code.put(Code.pop);
+	            return;
+	        }
+	        int offset = obj.getAdr() - Code.pc;
+	        Code.put(Code.call);
+	        Code.put2(offset);
+	        if (!obj.getType().equals(Tab.noType))
+	            Code.put(Code.pop);
+	    }
 	
 	@Override
 	public void visit(SingleStatement_return1 singleStatement_return1) {
@@ -196,5 +218,176 @@ public class CodeGenerator extends VisitorAdaptor {
 	public void visit(SingleStatement_return1_cond singleStatement_return1_cond) {
 		Code.put(Code.exit);
 		Code.put(Code.return_);	
+	}
+	
+	
+	//CONDITION
+	private Stack<Integer> skipCondFact = new Stack<>();
+	private Stack<Integer> skipCondition = new Stack<>();
+	private Stack<Integer> skipThen = new Stack<>();
+	private Stack<Integer> skipElse = new Stack<>();
+	
+	private int returnRelOp(RelOp relop) {
+		if(relop instanceof Relop_eq)
+			return Code.eq;
+		else if(relop instanceof Relop_ne)
+			return Code.ne;
+		else if(relop instanceof Relop_ge)
+			return Code.ge;
+		else if(relop instanceof Relop_gt)
+			return Code.gt;
+		else if(relop instanceof Relop_le)
+			return Code.le;
+		else
+			return Code.lt;
+	}
+
+	@Override
+	public void visit(CondFact_expr condFact_expr) {
+		Code.loadConst(0);
+		Code.putFalseJump(Code.ne, 0);
+		skipCondFact.push(Code.pc - 2);
+	}
+	
+	@Override
+	public void visit(CondFact_expr_relop_expr condFact_expr_relop_expr) {
+		Code.putFalseJump(returnRelOp(condFact_expr_relop_expr.getRelOp()), 0);
+		skipCondFact.push(Code.pc - 2);
+	}
+	
+	@Override
+	public void visit(CondTerm condTerm) {
+		Code.putJump(0);
+		skipCondition.push(Code.pc - 2);
+		while(!skipCondFact.isEmpty()) {
+			Code.fixup(skipCondFact.pop());
+		}
+	}
+	
+	@Override
+	public void visit(Condition condition) {
+		Code.putJump(0);
+		skipThen.push(Code.pc - 2); //netacni
+		//tacni
+		while(!skipCondition.isEmpty())
+			Code.fixup(skipCondition.pop());
+	}
+	
+	@Override
+	public void visit(ElseStatement_no elseStatement_no) {
+		Code.fixup(skipThen.pop());
+	}
+	
+	@Override
+	public void visit(Else else_yes) {
+		Code.putJump(0);
+		skipElse.push(Code.pc - 2);
+		Code.fixup(skipThen.pop());
+	}
+	
+	public void visit(ElseStatement_yes elseStatement_yes) {
+		Code.fixup(skipElse.pop());
+	}
+	
+	//TERNARNI CONDITION
+	@Override
+	public void visit(TernaryElse ternaryElse) {
+	    Code.putJump(0);
+	    skipElse.push(Code.pc - 2);
+	    Code.fixup(skipThen.pop());
+	}
+
+	@Override
+	public void visit(Expression_cond expression_cond) {
+	    Code.fixup(skipElse.pop());
+	}
+	
+	@Override
+	public void visit(DesignatorStatement_assign_cond designatorStatement_assign_cond) {
+	    Code.store(designatorStatement_assign_cond.getDesignator().obj);
+	}
+
+	@Override
+	public void visit(FactorSub_new_arr_cond factorSub_new_arr_cond) {
+	    Code.put(Code.newarray);
+	    if (factorSub_new_arr_cond.getType().struct.equals(Tab.charType))
+	        Code.put(0);
+	    else
+	        Code.put(1);
+	}
+
+	@Override
+	public void visit(SingleStatement_print1_cond singleStatement_print1_cond) {
+	    Code.loadConst(0);
+	    if (singleStatement_print1_cond.getExprCond().struct.equals(Tab.charType))
+	        Code.put(Code.bprint);
+	    else
+	        Code.put(Code.print);
+	}
+
+	@Override
+	public void visit(SingleStatement_print2_cond singleStatement_print2_cond) {
+	    Code.loadConst(singleStatement_print2_cond.getN2());
+	    if (singleStatement_print2_cond.getExprCond().struct.equals(Tab.charType))
+	        Code.put(Code.bprint);
+	    else
+	        Code.put(Code.print);
+	}
+	
+	//FOR PETLJA SA BREAK I CONTINUE
+	private Stack<Integer> forCondAddr = new Stack<>();
+	private Stack<Integer> forUpdateAddr = new Stack<>();
+	private Stack<Integer> forSkipUpdate = new Stack<>();
+
+	@Override
+	public void visit(ForConditionStart forConditionStart) {
+	    forCondAddr.push(Code.pc);
+	    breakAddrs.push(new Stack<Integer>());
+	}
+
+	@Override
+	public void visit(ForCondition_yes forCondition_yes) {
+	    Code.putJump(0);
+	    forSkipUpdate.push(Code.pc - 2);
+	    forUpdateAddr.push(Code.pc);
+	}
+
+	@Override
+	public void visit(ForCondition_no forCondition_no) {
+	    Code.putJump(0);
+	    forSkipUpdate.push(Code.pc - 2);
+	    forUpdateAddr.push(Code.pc);
+	}
+
+	@Override
+	public void visit(ForBodyStart forBodyStart) {
+	    Code.putJump(forCondAddr.pop());
+	    Code.fixup(forSkipUpdate.pop());
+	}
+
+	@Override
+	public void visit(SingleStatement_for singleStatement_for) {
+	    Code.putJump(forUpdateAddr.pop());
+	    if (singleStatement_for.getForCondition() instanceof ForCondition_yes) {
+	        Code.fixup(skipThen.pop());
+	    }
+	    Stack<Integer> breaks = breakAddrs.pop();
+	    while (!breaks.isEmpty()) {
+	        Code.fixup(breaks.pop());
+	    }
+	}
+	
+	//Break Continue
+	private Stack<Stack<Integer>> breakAddrs = new Stack<>();
+
+	@Override
+	public void visit(SingleStatement_break singleStatement_break) {
+	    Code.putJump(0);
+	    breakAddrs.peek().push(Code.pc - 2);
+	}
+
+	@Override
+	public void visit(SingleStatement_continue singleStatement_continue) {
+	    Code.putJump(forUpdateAddr.peek());
 	}
 }

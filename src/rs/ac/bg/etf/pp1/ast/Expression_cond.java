@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 23:20:22
+// 21/6/2026 14:29:56
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -9,13 +9,16 @@ public class Expression_cond extends ExprCond {
 
     private Condition Condition;
     private Expression Expression;
+    private TernaryElse TernaryElse;
     private Expression Expression1;
 
-    public Expression_cond (Condition Condition, Expression Expression, Expression Expression1) {
+    public Expression_cond (Condition Condition, Expression Expression, TernaryElse TernaryElse, Expression Expression1) {
         this.Condition=Condition;
         if(Condition!=null) Condition.setParent(this);
         this.Expression=Expression;
         if(Expression!=null) Expression.setParent(this);
+        this.TernaryElse=TernaryElse;
+        if(TernaryElse!=null) TernaryElse.setParent(this);
         this.Expression1=Expression1;
         if(Expression1!=null) Expression1.setParent(this);
     }
@@ -36,6 +39,14 @@ public class Expression_cond extends ExprCond {
         this.Expression=Expression;
     }
 
+    public TernaryElse getTernaryElse() {
+        return TernaryElse;
+    }
+
+    public void setTernaryElse(TernaryElse TernaryElse) {
+        this.TernaryElse=TernaryElse;
+    }
+
     public Expression getExpression1() {
         return Expression1;
     }
@@ -51,6 +62,7 @@ public class Expression_cond extends ExprCond {
     public void childrenAccept(Visitor visitor) {
         if(Condition!=null) Condition.accept(visitor);
         if(Expression!=null) Expression.accept(visitor);
+        if(TernaryElse!=null) TernaryElse.accept(visitor);
         if(Expression1!=null) Expression1.accept(visitor);
     }
 
@@ -58,12 +70,14 @@ public class Expression_cond extends ExprCond {
         accept(visitor);
         if(Condition!=null) Condition.traverseTopDown(visitor);
         if(Expression!=null) Expression.traverseTopDown(visitor);
+        if(TernaryElse!=null) TernaryElse.traverseTopDown(visitor);
         if(Expression1!=null) Expression1.traverseTopDown(visitor);
     }
 
     public void traverseBottomUp(Visitor visitor) {
         if(Condition!=null) Condition.traverseBottomUp(visitor);
         if(Expression!=null) Expression.traverseBottomUp(visitor);
+        if(TernaryElse!=null) TernaryElse.traverseBottomUp(visitor);
         if(Expression1!=null) Expression1.traverseBottomUp(visitor);
         accept(visitor);
     }
@@ -81,6 +95,12 @@ public class Expression_cond extends ExprCond {
 
         if(Expression!=null)
             buffer.append(Expression.toString("  "+tab));
+        else
+            buffer.append(tab+"  null");
+        buffer.append("\n");
+
+        if(TernaryElse!=null)
+            buffer.append(TernaryElse.toString("  "+tab));
         else
             buffer.append(tab+"  null");
         buffer.append("\n");

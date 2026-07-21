@@ -101,6 +101,10 @@ nonterminal SwitchOpen SwitchOpen;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, FactorSub, Term, Expression, AddopTermList, MulopFactorList, Condition, CondTermList, CondTerm, CondFactList, CondFact, ExprCond, ActPar;
 nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, DesignatorIndexMore, DesignatorName, MetodRetName;
 nonterminal rs.etf.pp1.symboltable.concepts.Struct Type;
+nonterminal Else Else;
+nonterminal TernaryElse TernaryElse;
+nonterminal ForConditionStart ForConditionStart;
+nonterminal ForBodyStart ForBodyStart;
 
 precedence left ELSE;
 
@@ -231,16 +235,21 @@ SingleStatement	::= (SingleStatement_ds) DesignatorStatement:D1 SEMI {: RESULT=n
 					|
 					(SingleStatement_switch) SWITCH LPAREN Expression:E1 RPAREN SwitchOpen:S2 LBRACE CaseStatementList:C3 RBRACE {: RESULT=new SingleStatement_switch(E1, S2, C3); RESULT.setLine(E1left); :}
 					|
-					(SingleStatement_for) FOR LPAREN ForDesignatorStatement:F1 SEMI ForCondition:F2 SEMI ForDesignatorStatement:F3 RPAREN Statement:S4 {: RESULT=new SingleStatement_for(F1, F2, F3, S4); RESULT.setLine(F1left); :} 
-					;
+					(SingleStatement_for) FOR LPAREN ForDesignatorStatement:F1 SEMI ForConditionStart:F2 ForCondition:F3 SEMI ForDesignatorStatement:F4 RPAREN ForBodyStart:F5 Statement:S6 {: RESULT=new SingleStatement_for(F1, F2, F3, F4, F5, S6); RESULT.setLine(F1left); :};
+
+ForConditionStart ::= (ForConditionStart) {: RESULT=new ForConditionStart(); :};
+ForBodyStart ::= (ForBodyStart) {: RESULT=new ForBodyStart(); :}; 
+					
 
 Statements ::= (Statements) LBRACE StatementList:S1 RBRACE {: RESULT=new Statements(S1); RESULT.setLine(S1left); :};
 
-ElseStatement ::=   (ElseStatement_yes) ELSE Statement:S1 {: RESULT=new ElseStatement_yes(S1); RESULT.setLine(S1left); :}
+ElseStatement ::=   (ElseStatement_yes) Else:E1 Statement:S2 {: RESULT=new ElseStatement_yes(E1, S2); RESULT.setLine(E1left); :}
 					|
 					(ElseStatement_no) {: RESULT=new ElseStatement_no(); :}
 					;
-			
+
+Else ::= (Else) ELSE {: RESULT=new Else(); :};
+
 SwitchOpen ::= (SwitchOpen) {: RESULT=new SwitchOpen(); :};
 
 CaseStatementList ::= (CaseStatementList) CaseStatement:C1 CaseStatementMore:C2 {: RESULT=new CaseStatementList(C1, C2); RESULT.setLine(C1left); :};
@@ -311,7 +320,9 @@ ActParMore ::= (ActParMore_comma) COMMA ActPar:A1 ActParMore:A2 {: RESULT=new Ac
 
 Expression ::=  (Expression) AddopTermList:A1 {: RESULT=new Expression(A1); RESULT.setLine(A1left); :};
 
-ExprCond ::=	(Expression_cond) Condition:C1 QMARK Expression:E2 COLON Expression:E3 {: RESULT=new Expression_cond(C1, E2, E3); RESULT.setLine(C1left); :};
+ExprCond ::= (Expression_cond) Condition:C1 QMARK Expression:E2 COLON TernaryElse:T3 Expression:E4 {: RESULT=new Expression_cond(C1, E2, T3, E4); RESULT.setLine(C1left); :};
+
+TernaryElse ::= (TernaryElse) {: RESULT=new TernaryElse(); :};
 
 AddopTermList ::=   (AddopTermList_add) AddopTermList:A1 AddOp:A2 Term:T3 {: RESULT=new AddopTermList_add(A1, A2, T3); RESULT.setLine(A1left); :}
 					|

@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 23:20:22
+// 21/6/2026 14:29:56
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -81,6 +81,7 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(Term Term) { visit(); }
     public void visit(AddopTermList_term AddopTermList_term) { visit(); }
     public void visit(AddopTermList_add AddopTermList_add) { visit(); }
+    public void visit(TernaryElse TernaryElse) { visit(); }
     public void visit(Expression_cond Expression_cond) { visit(); }
     public void visit(Expression Expression) { visit(); }
     public void visit(ActPar_e ActPar_e) { visit(); }
@@ -112,9 +113,12 @@ public abstract class VisitorAdaptor implements Visitor {
     public void visit(CaseStatement CaseStatement) { visit(); }
     public void visit(CaseStatementList CaseStatementList) { visit(); }
     public void visit(SwitchOpen SwitchOpen) { visit(); }
+    public void visit(Else Else) { visit(); }
     public void visit(ElseStatement_no ElseStatement_no) { visit(); }
     public void visit(ElseStatement_yes ElseStatement_yes) { visit(); }
     public void visit(Statements Statements) { visit(); }
+    public void visit(ForBodyStart ForBodyStart) { visit(); }
+    public void visit(ForConditionStart ForConditionStart) { visit(); }
     public void visit(SingleStatement_for SingleStatement_for) { visit(); }
     public void visit(SingleStatement_switch SingleStatement_switch) { visit(); }
     public void visit(SingleStatement_print2_cond SingleStatement_print2_cond) { visit(); }

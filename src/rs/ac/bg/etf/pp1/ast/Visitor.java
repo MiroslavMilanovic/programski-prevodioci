@@ -1,6 +1,6 @@
 // generated with ast extension for cup
 // version 0.8
-// 20/6/2026 23:20:22
+// 21/6/2026 14:29:56
 
 
 package rs.ac.bg.etf.pp1.ast;
@@ -81,6 +81,7 @@ public interface Visitor {
     public void visit(Term Term);
     public void visit(AddopTermList_term AddopTermList_term);
     public void visit(AddopTermList_add AddopTermList_add);
+    public void visit(TernaryElse TernaryElse);
     public void visit(Expression_cond Expression_cond);
     public void visit(Expression Expression);
     public void visit(ActPar_e ActPar_e);
@@ -112,9 +113,12 @@ public interface Visitor {
     public void visit(CaseStatement CaseStatement);
     public void visit(CaseStatementList CaseStatementList);
     public void visit(SwitchOpen SwitchOpen);
+    public void visit(Else Else);
     public void visit(ElseStatement_no ElseStatement_no);
     public void visit(ElseStatement_yes ElseStatement_yes);
     public void visit(Statements Statements);
+    public void visit(ForBodyStart ForBodyStart);
+    public void visit(ForConditionStart ForConditionStart);
     public void visit(SingleStatement_for SingleStatement_for);
     public void visit(SingleStatement_switch SingleStatement_switch);
     public void visit(SingleStatement_print2_cond SingleStatement_print2_cond);
